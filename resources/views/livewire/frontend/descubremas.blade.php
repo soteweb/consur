@@ -391,10 +391,7 @@
                         Horario de Atención en Casa Matriz y Sucursales:
                     </span>
                     <p class="text-slate-800 text-sm sm:text-base font-medium">
-                        Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00
-                    </p>
-                    <p class="text-slate-600 text-xs sm:text-sm">
-                        Sábados: 7:30 a 12:00
+                        {{ \App\Models\Setting::get('schedule_info', 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00 | Sábados: 7:30 a 12:00') }}
                     </p>
                 </div>
 

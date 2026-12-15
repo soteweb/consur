@@ -875,12 +875,9 @@
                                                 </div>
                                                 <div class="text-xs leading-relaxed">
                                                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-400 block">Horario de Atención</span>
-                                                    @if($b->schedule_weekdays)
-                                                        <div class="text-slate-700 dark:text-slate-300">{{ $b->schedule_weekdays }}</div>
-                                                    @endif
-                                                    @if($b->schedule_saturday)
-                                                        <div class="text-slate-600 dark:text-slate-400">{{ $b->schedule_saturday }}</div>
-                                                    @endif
+                                                    <div class="text-slate-700 dark:text-slate-300">
+                                                        {{ implode(' | ', array_filter([$b->schedule_weekdays, $b->schedule_saturday])) }}
+                                                    </div>
                                                 </div>
                                             </div>
                                         @endif

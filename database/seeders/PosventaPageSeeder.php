@@ -54,7 +54,7 @@ class PosventaPageSeeder extends Seeder
                        target="_blank" rel="noopener"
                        class="inline-flex items-center gap-2.5 px-7 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold uppercase tracking-widest backdrop-blur-sm transition-all">
                         <i class="fab fa-whatsapp text-emerald-400 text-sm"></i>
-                        <span>Consultar a Posventa</span>
+                        <span>Contactános</span>
                     </a>
                 </div>
 
@@ -522,7 +522,7 @@ class PosventaPageSeeder extends Seeder
                     </div>
                     <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
                         <i class="far fa-clock text-[#eb0a1e] mr-1"></i>
-                        <span>Lun a Vie: 07:00 a 12:00 y 14:00 a 17:00 Hs</span>
+                        <span>Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00 | Sábados: 7:30 a 12:00</span>
                     </div>
                 </div>
 
@@ -547,7 +547,7 @@ class PosventaPageSeeder extends Seeder
                     </div>
                     <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
                         <i class="far fa-clock text-[#eb0a1e] mr-1"></i>
-                        <span>Lun a Vie: 07:00 a 12:00 y 14:00 a 17:00 Hs</span>
+                        <span>Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00 | Sábados: 7:30 a 12:00</span>
                     </div>
                 </div>
 
@@ -572,7 +572,7 @@ class PosventaPageSeeder extends Seeder
                     </div>
                     <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
                         <i class="far fa-clock text-[#eb0a1e] mr-1"></i>
-                        <span>Lun a Vie: 07:00 a 12:00 y 14:00 a 17:00 Hs</span>
+                        <span>Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00 | Sábados: 7:30 a 12:00</span>
                     </div>
                 </div>
 
@@ -597,7 +597,7 @@ class PosventaPageSeeder extends Seeder
                     </div>
                     <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
                         <i class="far fa-clock text-[#eb0a1e] mr-1"></i>
-                        <span>Lun a Vie: 07:00 a 12:00 y 14:00 a 17:00 Hs</span>
+                        <span>Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00 | Sábados: 7:30 a 12:00</span>
                     </div>
                 </div>
 
@@ -745,7 +745,7 @@ class PosventaPageSeeder extends Seeder
                             <i class="fas fa-phone-alt"></i>
                         </div>
                         <div>
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Casa Central Encarnación</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Contact Center</span>
                             <a href="tel:+59571204106" class="font-medium text-white hover:text-[#eb0a1e] transition">+595 71 204 106</a>
                         </div>
                     </div>
@@ -762,7 +762,7 @@ class PosventaPageSeeder extends Seeder
                        target="_blank" rel="noopener"
                        class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-widest transition shadow-lg shadow-emerald-600/25 flex items-center gap-2">
                         <i class="fab fa-whatsapp text-sm"></i>
-                        <span>WhatsApp Taller</span>
+                        <span>Contactános</span>
                     </a>
                 </div>
             </div>

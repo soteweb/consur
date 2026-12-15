@@ -95,12 +95,12 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Horario Lunes a Viernes</label>
-                                <input type="text" wire:model="schedule_weekdays" placeholder="De Lunes a Viernes de 07:00 a 12:00 y de 14:00 a 17:00 Hs."
+                                <input type="text" wire:model="schedule_weekdays" placeholder="Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00"
                                        class="w-full text-xs rounded-xl border border-slate-200 py-2.5 px-3.5 focus:ring-2 focus:ring-red-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">Horario Sábados</label>
-                                <input type="text" wire:model="schedule_saturday" placeholder="Sábados: de 07:30 a 12:00 Hs."
+                                <input type="text" wire:model="schedule_saturday" placeholder="Sábados: 7:30 a 12:00"
                                        class="w-full text-xs rounded-xl border border-slate-200 py-2.5 px-3.5 focus:ring-2 focus:ring-red-500">
                             </div>
                         </div>
@@ -211,9 +211,9 @@
                                         <span class="text-slate-700 font-mono text-[11px]">{{ $b->email }}</span>
                                     </div>
                                 @endif
-                                @if($b->schedule_weekdays)
+                                @if($b->schedule_weekdays || $b->schedule_saturday)
                                     <div class="pt-1 border-t border-slate-200/60 text-[11px] text-slate-500">
-                                        <strong class="text-slate-700">Horario:</strong> {{ $b->schedule_weekdays }}
+                                        <strong class="text-slate-700">Horario:</strong> {{ implode(' | ', array_filter([$b->schedule_weekdays, $b->schedule_saturday])) }}
                                     </div>
                                 @endif
                             </div>

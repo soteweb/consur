@@ -324,7 +324,7 @@
 
                 <button wire:click="setCategory('taller')" 
                         class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 {{ $filterCategory === 'taller' ? 'bg-slate-700 text-white shadow-xs' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
-                    <i class="fas fa-tools text-[10px]"></i> Taller / Postventa
+                    <i class="fas fa-tools text-[10px]"></i> Taller / Posventa
                 </button>
             </div>
 

@@ -189,10 +189,10 @@
                             </p>
                         @endif
 
-                        @if($b->schedule_weekdays)
-                            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-2 border-t border-slate-100 dark:border-neutral-800 pt-2.5">
-                                <i class="far fa-clock text-slate-400 text-[10px]"></i>
-                                <span>{{ $b->schedule_weekdays }}</span>
+                        @if($b->schedule_weekdays || $b->schedule_saturday)
+                            <p class="text-xs text-slate-500 dark:text-slate-400 flex items-start gap-2 border-t border-slate-100 dark:border-neutral-800 pt-2.5">
+                                <i class="far fa-clock text-slate-400 text-[10px] mt-0.5"></i>
+                                <span>{{ implode(' | ', array_filter([$b->schedule_weekdays, $b->schedule_saturday])) }}</span>
                             </p>
                         @endif
 
