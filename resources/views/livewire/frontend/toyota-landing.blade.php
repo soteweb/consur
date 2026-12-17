@@ -136,7 +136,7 @@
                                     </span>
                                 </div>
 
-                                <!-- Imagen del Vehículo (230x110) con Entrada Rodando (perfil-90) y Luces LED en Hover -->
+                                <!-- Imagen del Vehículo (230x110) con Entrada Rodando (perfil-90) y Giro a 3/4 + Luces LED en Hover -->
                                 @php
                                     $motion = $motionMap[$veh->slug] ?? null;
                                 @endphp
@@ -150,31 +150,42 @@
                                        x-init="window.initToyotaRollStage && window.initToyotaRollStage($el)"
                                    @endif>
                                     <div class="relative w-[230px] h-[110px] max-w-[230px] max-h-[110px] group-hover:scale-105 transition-transform duration-500">
-                                        {{-- Imagen oficial 3/4 (visible en reposo y como fallback instantáneo) --}}
-                                        <img src="{{ $veh->primary_image_url }}"
-                                             alt="{{ $veh->full_name }}"
-                                             loading="lazy"
-                                             class="toyota-parked-img w-full h-full object-contain filter drop-shadow-md">
-
                                         @if($motion)
-                                            {{-- Ópticas LED calibradas: se encienden al apuntar con el mouse sobre la tarjeta --}}
-                                            @foreach($motion['headlights'] as $hl)
-                                                <span class="toyota-card-led pointer-events-none absolute"
-                                                      style="left: {{ $hl['x'] * 100 }}%; top: {{ $hl['y'] * 100 }}%; --lamp-scale: {{ $hl['s'] ?? 1 }};">
-                                                    <span class="toyota-card-led-beam"></span>
-                                                    <span class="toyota-card-led-halo"></span>
-                                                    <span class="toyota-card-led-streak"></span>
-                                                    <span class="toyota-card-led-core"></span>
-                                                </span>
-                                            @endforeach
+                                            {{-- Capa en reposo: perfil plano 90° (se oculta suavemente al apuntar con el mouse) --}}
+                                            <img src="{{ $motion['lateral'] }}"
+                                                 alt="{{ $veh->full_name }}"
+                                                 loading="lazy"
+                                                 class="toyota-lateral-img absolute inset-0 w-full h-full object-contain filter drop-shadow-md transition-all duration-500 ease-out group-hover:opacity-0 group-hover:scale-95 group-focus-within:opacity-0 group-focus-within:scale-95">
 
-                                            {{-- Reflejo sutil en el piso al encender luces --}}
-                                            <span class="toyota-card-floor-glow pointer-events-none absolute"></span>
+                                            {{-- Capa en hover: vista 3/4 oficial + ópticas LED encendidas --}}
+                                            <div class="toyota-hover-layer absolute inset-0 w-full h-full opacity-0 scale-95 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100">
+                                                <img src="{{ $veh->primary_image_url }}"
+                                                     alt="{{ $veh->full_name }}"
+                                                     loading="lazy"
+                                                     class="w-full h-full object-contain filter drop-shadow-md">
+
+                                                @foreach($motion['headlights'] as $hl)
+                                                    <span class="toyota-card-led pointer-events-none absolute"
+                                                          style="left: {{ $hl['x'] * 100 }}%; top: {{ $hl['y'] * 100 }}%; --lamp-scale: {{ $hl['s'] ?? 1 }};">
+                                                        <span class="toyota-card-led-beam"></span>
+                                                        <span class="toyota-card-led-halo"></span>
+                                                        <span class="toyota-card-led-streak"></span>
+                                                        <span class="toyota-card-led-core"></span>
+                                                    </span>
+                                                @endforeach
+
+                                                <span class="toyota-card-floor-glow pointer-events-none absolute"></span>
+                                            </div>
+                                        @else
+                                            <img src="{{ $veh->primary_image_url }}"
+                                                 alt="{{ $veh->full_name }}"
+                                                 loading="lazy"
+                                                 class="w-full h-full object-contain filter drop-shadow-md">
                                         @endif
                                     </div>
 
                                     @if($motion)
-                                        {{-- Canvas a ancho completo de la tarjeta para que el vehículo ruede desde el borde derecho real --}}
+                                        {{-- Canvas a ancho completo de la tarjeta para entrada rodando desde la derecha --}}
                                         <canvas class="toyota-roll-canvas pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mt-1 w-full h-[110px] opacity-0"></canvas>
                                     @endif
                                 </a>
@@ -894,22 +905,23 @@
                 const parkedSrc = stageEl.dataset.parked;
                 const cfg = getMotionMap()[slug];
                 const canvas = stageEl.querySelector('.toyota-roll-canvas');
-                const parkedImgEl = stageEl.querySelector('.toyota-parked-img');
+                const lateralImgEl = stageEl.querySelector('.toyota-lateral-img');
+                const hoverLayerEl = stageEl.querySelector('.toyota-hover-layer');
 
-                if (!cfg || !cfg.lateral || !canvas || !parkedImgEl) {
+                if (!cfg || !cfg.lateral || !canvas || !lateralImgEl) {
                     return;
                 }
+
+                // Precargar imagen 3/4 en segundo plano para que el primer hover sea instantáneo
+                loadImage(parkedSrc);
 
                 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                     return;
                 }
 
-                const [lateralImg, parkedImg] = await Promise.all([
-                    loadImage(cfg.lateral),
-                    loadImage(parkedSrc),
-                ]);
+                const lateralImg = await loadImage(cfg.lateral);
 
-                if (!lateralImg || !parkedImg || !stageEl.isConnected) {
+                if (!lateralImg || !stageEl.isConnected) {
                     return;
                 }
 
@@ -925,16 +937,19 @@
                 canvas.height = Math.round(cssH * dpr);
                 const ctx = canvas.getContext('2d');
 
-                parkedImgEl.style.opacity = '0';
+                // Ocultar capas estáticas únicamente durante el rodado de entrada
+                lateralImgEl.style.visibility = 'hidden';
+                if (hoverLayerEl) {
+                    hoverLayerEl.style.visibility = 'hidden';
+                }
                 canvas.style.opacity = '1';
 
-                // Arranca completamente fuera del borde derecho real de la tarjeta
                 const startOffset = cssW - originX + 24;
                 const wheelRadiusPx = (cfg.wheels && cfg.wheels.length)
                     ? carBoxH * cfg.wheels[0].rH
                     : carBoxH * 0.16;
 
-                const totalDuration = 1500;
+                const totalDuration = 1350;
                 const startTime = performance.now() + delay;
 
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -951,43 +966,31 @@
                     }
 
                     const t = Math.min(elapsed / totalDuration, 1);
-
-                    // Fase 1 (0 -> 0.78): entra de frente desde la derecha con giro real de ruedas
-                    const rollEnd = 0.78;
-                    const tRoll = Math.min(t / rollEnd, 1);
-                    const easedRoll = 1 - Math.pow(1 - tRoll, 3.2);
-                    const offsetX = startOffset * (1 - easedRoll);
+                    const eased = 1 - Math.pow(1 - t, 3.3);
+                    const offsetX = startOffset * (1 - eased);
 
                     const distanceTraveled = startOffset - offsetX;
                     const wheelAngle = -(distanceTraveled / Math.max(wheelRadiusPx, 8));
 
                     let pitchDeg = 0;
-                    if (tRoll > 0.66 && tRoll < 1) {
-                        const bt = (tRoll - 0.66) / 0.34;
-                        pitchDeg = -Math.sin(bt * Math.PI) * 0.9 * (1 - bt * 0.35);
-                    }
-
-                    // Fase 2 (0.74 -> 1.00): transición suave de perfil 90° -> vista 3/4 estacionada
-                    let blend = 0;
-                    if (t > 0.74) {
-                        const m = Math.min((t - 0.74) / 0.26, 1);
-                        blend = m * m * (3 - 2 * m);
+                    if (t > 0.68 && t < 1) {
+                        const bt = (t - 0.68) / 0.32;
+                        pitchDeg = -Math.sin(bt * Math.PI) * 0.95 * (1 - bt * 0.35);
                     }
 
                     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                     ctx.clearRect(0, 0, cssW, cssH);
 
-                    if (blend < 1) {
-                        drawLayer(ctx, lateralImg, cfg.wheels, carBoxW, carBoxH, originX, offsetX, wheelAngle, pitchDeg, 1 - blend, 1 - blend * 0.045);
-                    }
-                    if (blend > 0) {
-                        drawLayer(ctx, parkedImg, [], carBoxW, carBoxH, originX, offsetX * 0.25, 0, pitchDeg * 0.45, blend, 1.03 - blend * 0.03);
-                    }
+                    drawLayer(ctx, lateralImg, cfg.wheels, carBoxW, carBoxH, originX, offsetX, wheelAngle, pitchDeg, 1, 1);
 
                     if (t < 1) {
                         requestAnimationFrame(step);
                     } else {
-                        parkedImgEl.style.opacity = '1';
+                        // Al estacionar, queda visible el perfil plano 90° y el hover CSS habilita 3/4 + luces LED
+                        lateralImgEl.style.visibility = '';
+                        if (hoverLayerEl) {
+                            hoverLayerEl.style.visibility = '';
+                        }
                         canvas.style.opacity = '0';
                         ctx.clearRect(0, 0, cssW, cssH);
                     }
