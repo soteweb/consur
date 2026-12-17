@@ -242,10 +242,10 @@ class PosventaPageSeeder extends Seeder
                     <div class="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#eb0a1e] transition-colors"></div>
 
                     <div>
-                        <div class="aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100 dark:from-neutral-800 dark:to-neutral-900 border-b border-slate-100 dark:border-neutral-800 flex items-center justify-center p-4">
-                            <img src="/images/home/consurmovil.webp"
+                        <div class="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-neutral-800 border-b border-slate-100 dark:border-neutral-800">
+                            <img src="/images/pages/posventa-tallermovil.webp"
                                  alt="Taller Móvil CONSUR"
-                                 class="w-full h-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-700">
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="p-8 space-y-3">
                             <span class="text-[10px] font-bold uppercase tracking-widest text-[#eb0a1e] block">
@@ -668,7 +668,7 @@ class PosventaPageSeeder extends Seeder
                                 Nuestra <strong class="text-slate-900 dark:text-white font-medium">Gerencia de Servicios</strong> se encargará de atenderlo en todo el proceso durante su visita al Servicio Técnico, tomando nota de sus necesidades y brindándole en forma ágil toda la información que necesita.
                             </p>
                             <p>
-                                <strong class="text-slate-900 dark:text-white font-medium">Técnicos altamente capacitados</strong> estarán poniendo el mejor de sus conocimientos para realizar los mantenimientos y reparaciones necesarias en su vehículo. El <strong class="text-slate-900 dark:text-white font-medium">Asesor de Repuestos</strong> podrá brindarle toda la información necesaria acerca de la disponibilidad y costos de accesorios y repuestos legítimos.
+                                Tu primer mantenimiento debe realizarse 30 días después de la entrega de tu vehículo o al alcanzar los primeros 1.000 Km, lo que ocurra primero. Este mantenimiento no tendrá ningún costo adicional. Es importante que coordines y programes la revisión del primer mes con el Asesor Comercial o Asesor de Servicio en el momento de la entrega de tu vehículo.
                             </p>
                             <p>
                                 <strong class="text-slate-900 dark:text-white font-medium">CONSUR S.A.</strong> cuenta con el Servicio Técnico Oficial Toyota en sus diferentes sucursales, estratégicamente distribuidas en los departamentos de Itapúa y Misiones para brindarle una cobertura total y la mayor tranquilidad.

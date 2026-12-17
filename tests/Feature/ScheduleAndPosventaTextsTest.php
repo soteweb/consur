@@ -34,9 +34,13 @@ class ScheduleAndPosventaTextsTest extends TestCase
         $this->assertStringNotContainsString('Lun a Vie: 07:00 a 12:00 y 14:00 a 17:00 Hs', $posventa->content);
         $this->assertStringNotContainsStringIgnoringCase('postventa', $posventa->content);
         $this->assertStringContainsString('/images/pages/posventa-rav4.webp', $posventa->content);
-        $this->assertStringContainsString('/images/home/consurmovil.webp', $posventa->content);
+        $this->assertStringContainsString('/images/pages/posventa-tallermovil.webp', $posventa->content);
+        $this->assertStringNotContainsString('/images/home/consurmovil.webp', $posventa->content);
         $this->assertStringNotContainsString('/images/pages/posventa-tallermovil.jpg', $posventa->content);
         $this->assertStringNotContainsString('/images/toyota/frontservicios.png', $posventa->content);
+        $this->assertStringNotContainsString('Técnicos altamente capacitados', $posventa->content);
+        $this->assertStringContainsString('Tu primer mantenimiento debe realizarse 30 días después de la entrega de tu vehículo o al alcanzar los primeros 1.000 Km', $posventa->content);
+        $this->assertStringContainsString('CONSUR S.A.</strong> cuenta con el Servicio Técnico Oficial Toyota', $posventa->content);
         $this->assertStringNotContainsString('Excelencia Operativa', $posventa->content);
         $this->assertStringNotContainsString('Instalaciones de Taller y Mantenimiento Oficial en CONSUR', $posventa->content);
         $this->assertStringNotContainsString('Soluciones a Tu Medida', $posventa->content);
