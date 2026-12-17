@@ -33,7 +33,8 @@ class ScheduleAndPosventaTextsTest extends TestCase
         $this->assertStringNotContainsString('Casa Central Encarnación</span>', $posventa->content);
         $this->assertStringNotContainsString('Lun a Vie: 07:00 a 12:00 y 14:00 a 17:00 Hs', $posventa->content);
         $this->assertStringNotContainsStringIgnoringCase('postventa', $posventa->content);
-        $this->assertStringContainsString('/images/pages/posventa-rav4.webp', $posventa->content);
+        $this->assertStringContainsString('/images/pages/rav4posventa.webp', $posventa->content);
+        $this->assertStringNotContainsString('/images/pages/posventa-rav4.webp', $posventa->content);
         $this->assertStringContainsString('/images/pages/posventa-tallermovil.webp', $posventa->content);
         $this->assertStringNotContainsString('/images/home/consurmovil.webp', $posventa->content);
         $this->assertStringNotContainsString('/images/pages/posventa-tallermovil.jpg', $posventa->content);
@@ -52,7 +53,7 @@ class ScheduleAndPosventaTextsTest extends TestCase
         $response->assertSee($expectedSchedule);
         $response->assertSee('Contactános');
         $response->assertSee('Contact Center');
-        $response->assertSee('/images/pages/posventa-rav4.webp');
+        $response->assertSee('/images/pages/rav4posventa.webp');
         $response->assertDontSee('Consultar a Posventa');
         $response->assertDontSee('WhatsApp Taller');
         $response->assertDontSee('Excelencia Operativa');

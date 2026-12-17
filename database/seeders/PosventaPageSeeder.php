@@ -151,7 +151,7 @@ class PosventaPageSeeder extends Seeder
                 <!-- Columna Derecha: Imagen Oficial Toyota RAV4 sin Bordes Redondeados -->
                 <div class="lg:col-span-5" data-aos="fade-left" data-aos-delay="150">
                     <div class="relative overflow-hidden shadow-2xl border border-slate-200 dark:border-neutral-800 group">
-                        <img src="/images/pages/posventa-rav4.webp"
+                        <img src="/images/pages/rav4posventa.webp"
                              alt="Toyota RAV4 – Servicio Posventa Oficial CONSUR"
                              class="w-full aspect-[4/3] object-cover object-center transform group-hover:scale-105 transition-transform duration-700">
                     </div>
