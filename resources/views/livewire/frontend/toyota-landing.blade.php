@@ -146,6 +146,7 @@
                                    data-slug="{{ $veh->slug }}"
                                    data-parked="{{ $veh->primary_image_url }}"
                                    @if($motion)
+                                       data-has-motion="1"
                                        x-data="{}"
                                        x-init="window.initToyotaRollStage && window.initToyotaRollStage($el)"
                                    @endif>
@@ -705,6 +706,17 @@
     </script>
 
     <style>
+        /* Evita cualquier destello de la imagen estática antes de que el vehículo entre rodando */
+        .toyota-card-stage[data-has-motion="1"]:not([data-roll-done="1"]) .toyota-lateral-img,
+        .toyota-card-stage[data-has-motion="1"]:not([data-roll-done="1"]) .toyota-hover-layer {
+            visibility: hidden;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .toyota-card-stage[data-has-motion="1"] .toyota-lateral-img,
+            .toyota-card-stage[data-has-motion="1"] .toyota-hover-layer {
+                visibility: visible !important;
+            }
+        }
         .toyota-card-led {
             transform: translate(-50%, -50%) scale(calc(var(--lamp-scale, 1) * 0.6));
             width: 0;
@@ -906,9 +918,9 @@
                 const cfg = getMotionMap()[slug];
                 const canvas = stageEl.querySelector('.toyota-roll-canvas');
                 const lateralImgEl = stageEl.querySelector('.toyota-lateral-img');
-                const hoverLayerEl = stageEl.querySelector('.toyota-hover-layer');
 
                 if (!cfg || !cfg.lateral || !canvas || !lateralImgEl) {
+                    stageEl.dataset.rollDone = '1';
                     return;
                 }
 
@@ -916,12 +928,14 @@
                 loadImage(parkedSrc);
 
                 if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    stageEl.dataset.rollDone = '1';
                     return;
                 }
 
                 const lateralImg = await loadImage(cfg.lateral);
 
                 if (!lateralImg || !stageEl.isConnected) {
+                    stageEl.dataset.rollDone = '1';
                     return;
                 }
 
@@ -937,11 +951,6 @@
                 canvas.height = Math.round(cssH * dpr);
                 const ctx = canvas.getContext('2d');
 
-                // Ocultar capas estáticas únicamente durante el rodado de entrada
-                lateralImgEl.style.visibility = 'hidden';
-                if (hoverLayerEl) {
-                    hoverLayerEl.style.visibility = 'hidden';
-                }
                 canvas.style.opacity = '1';
 
                 const startOffset = cssW - originX + 24;
@@ -986,13 +995,12 @@
                     if (t < 1) {
                         requestAnimationFrame(step);
                     } else {
-                        // Al estacionar, queda visible el perfil plano 90° y el hover CSS habilita 3/4 + luces LED
-                        lateralImgEl.style.visibility = '';
-                        if (hoverLayerEl) {
-                            hoverLayerEl.style.visibility = '';
-                        }
-                        canvas.style.opacity = '0';
-                        ctx.clearRect(0, 0, cssW, cssH);
+                        // Revelar el perfil plano 90° antes de ocultar el canvas (evita parpadeo de 1 frame)
+                        stageEl.dataset.rollDone = '1';
+                        requestAnimationFrame(() => {
+                            canvas.style.opacity = '0';
+                            ctx.clearRect(0, 0, cssW, cssH);
+                        });
                     }
                 };
 
@@ -1020,7 +1028,7 @@
                             playCardRoll(el, delay);
                         }
                     });
-                }, { threshold: 0.15 });
+                }, { threshold: 0.05 });
                 return observer;
             }
 
