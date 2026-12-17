@@ -148,20 +148,12 @@ class PosventaPageSeeder extends Seeder
                     </div>
                 </div>
 
-                <!-- Columna Derecha: Imagen Oficial de Instalaciones sin Bordes Redondeados -->
+                <!-- Columna Derecha: Imagen Oficial Toyota RAV4 sin Bordes Redondeados -->
                 <div class="lg:col-span-5" data-aos="fade-left" data-aos-delay="150">
                     <div class="relative overflow-hidden shadow-2xl border border-slate-200 dark:border-neutral-800 group">
-                        <img src="/images/toyota/frontservicios.png"
-                             alt="Instalaciones de Taller y Servicios Oficiales CONSUR Toyota"
-                             class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700">
-                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent p-6 border-t border-white/10">
-                            <span class="text-xs font-bold uppercase tracking-widest text-[#eb0a1e] block">
-                                Excelencia Operativa
-                            </span>
-                            <span class="text-white text-sm font-semibold font-heading uppercase tracking-wide block mt-0.5">
-                                Instalaciones de Taller y Mantenimiento Oficial en CONSUR
-                            </span>
-                        </div>
+                        <img src="/images/pages/posventa-rav4.webp"
+                             alt="Toyota RAV4 – Servicio Posventa Oficial CONSUR"
+                             class="w-full aspect-[4/3] object-cover object-center transform group-hover:scale-105 transition-transform duration-700">
                     </div>
                 </div>
 
@@ -172,20 +164,6 @@ class PosventaPageSeeder extends Seeder
     <!-- 3. SERVICIOS ESPECIALIZADOS: BOX EXPRÉS, VEHÍCULO DE CORTESÍA Y TALLER MÓVIL (FULL-WIDTH GRIS CLARO) -->
     <section id="servicios-especializados" class="w-full py-20 md:py-28 bg-slate-50 dark:bg-neutral-900/60 border-y border-slate-200/80 dark:border-neutral-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- Encabezado Centrado -->
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-3" data-aos="fade-up">
-                <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#eb0a1e] block">
-                    Soluciones a Tu Medida
-                </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-light text-slate-900 dark:text-white font-heading uppercase tracking-normal">
-                    Servicios Posventa <span class="font-normal text-[#eb0a1e]">Especializados</span>
-                </h2>
-                <div class="w-16 h-1 bg-[#eb0a1e] mx-auto mt-4"></div>
-                <p class="text-sm sm:text-base text-slate-500 dark:text-neutral-400 font-light max-w-3xl mx-auto pt-1">
-                    Atención inmediata sin esperas, movilidad garantizada mientras cuidamos de tu unidad y soporte técnico integral con respaldo oficial para toda la línea de vehículos <strong class="text-slate-800 dark:text-neutral-200 font-semibold">Toyota</strong>.
-                </p>
-            </div>
 
             <!-- Grilla de 3 Tarjetas Arquitectónicas (Bordes Rectos, Línea Superior de Hover, Sombra Fina) -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
