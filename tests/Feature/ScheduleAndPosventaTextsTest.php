@@ -41,6 +41,9 @@ class ScheduleAndPosventaTextsTest extends TestCase
         $this->assertStringNotContainsString('/images/toyota/frontservicios.png', $posventa->content);
         $this->assertStringNotContainsString('Técnicos altamente capacitados', $posventa->content);
         $this->assertStringContainsString('Tu primer mantenimiento debe realizarse 30 días después de la entrega de tu vehículo o al alcanzar los primeros 1.000 Km', $posventa->content);
+        $this->assertStringContainsString('Verificación &bull; 21 Puntos Clave', $posventa->content);
+        $this->assertStringContainsString('tu vehículo recibe atención precisa.', $posventa->content);
+        $this->assertStringNotContainsString('Atención Inmediata &bull; 21 Puntos Clave', $posventa->content);
         $this->assertStringContainsString('CONSUR S.A.</strong> cuenta con el Servicio Técnico Oficial Toyota', $posventa->content);
         $this->assertStringNotContainsString('Excelencia Operativa', $posventa->content);
         $this->assertStringNotContainsString('Instalaciones de Taller y Mantenimiento Oficial en CONSUR', $posventa->content);

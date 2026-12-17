@@ -181,13 +181,13 @@ class PosventaPageSeeder extends Seeder
                         </div>
                         <div class="p-8 space-y-3">
                             <span class="text-[10px] font-bold uppercase tracking-widest text-[#eb0a1e] block">
-                                Atención Inmediata &bull; 21 Puntos Clave
+                                Verificación &bull; 21 Puntos Clave
                             </span>
                             <h3 class="text-xl font-semibold text-slate-900 dark:text-white font-heading uppercase tracking-wide">
                                 Box Exprés
                             </h3>
                             <p class="text-sm text-slate-600 dark:text-neutral-300 leading-relaxed font-light">
-                                En nuestro servicio Box Exprés, tu vehículo recibe atención inmediata y precisa. Con dos técnicos especializados, realizamos el cambio de aceite y filtro, más una inspección completa de 21 puntos clave que incluyen luces, suspensión y frenos. Un servicio rápido, eficiente y seguro, pensado para que vuelvas a la ruta sin demoras.
+                                En nuestro servicio Box Exprés, tu vehículo recibe atención precisa. Con dos técnicos especializados, realizamos el cambio de aceite y filtro, más una inspección completa de 21 puntos clave que incluyen luces, suspensión y frenos. Un servicio rápido, eficiente y seguro, pensado para que vuelvas a la ruta sin demoras.
                             </p>
                         </div>
                     </div>
