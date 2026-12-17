@@ -65,6 +65,161 @@ class ToyotaLanding extends Component
         ]);
     }
 
+    /**
+     * Calibración de fotos de perfil 90° (ruedas circulares) y ópticas LED en vista 3/4
+     * para los modelos oficiales de /toyota.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    protected function vehicleMotionMap(): array
+    {
+        return [
+            'hilux' => [
+                'lateral' => '/images/vehicles/perfil-90/hilux.webp',
+                'wheels' => [
+                    ['cx' => 0.190, 'cy' => 0.680, 'rH' => 0.150],
+                    ['cx' => 0.768, 'cy' => 0.680, 'rH' => 0.150],
+                ],
+                'headlights' => [
+                    ['x' => 0.055, 'y' => 0.440, 's' => 0.85],
+                    ['x' => 0.215, 'y' => 0.445, 's' => 1.15],
+                ],
+            ],
+            'corolla-cross' => [
+                'lateral' => '/images/vehicles/perfil-90/corolla-cross.webp',
+                'wheels' => [
+                    ['cx' => 0.212, 'cy' => 0.685, 'rH' => 0.165],
+                    ['cx' => 0.795, 'cy' => 0.685, 'rH' => 0.165],
+                ],
+                'headlights' => [
+                    ['x' => 0.075, 'y' => 0.470, 's' => 0.80],
+                    ['x' => 0.385, 'y' => 0.490, 's' => 1.15],
+                ],
+            ],
+            'yaris-cross' => [
+                'lateral' => '/images/vehicles/perfil-90/yaris-cross.webp',
+                'wheels' => [
+                    ['cx' => 0.200, 'cy' => 0.675, 'rH' => 0.165],
+                    ['cx' => 0.785, 'cy' => 0.675, 'rH' => 0.165],
+                ],
+                'headlights' => [
+                    ['x' => 0.095, 'y' => 0.435, 's' => 0.80],
+                    ['x' => 0.345, 'y' => 0.440, 's' => 1.15],
+                ],
+            ],
+            'corolla' => [
+                'lateral' => '/images/vehicles/perfil-90/corolla.webp',
+                'wheels' => [
+                    ['cx' => 0.202, 'cy' => 0.655, 'rH' => 0.150],
+                    ['cx' => 0.780, 'cy' => 0.655, 'rH' => 0.150],
+                ],
+                'headlights' => [
+                    ['x' => 0.175, 'y' => 0.490, 's' => 0.85],
+                    ['x' => 0.440, 'y' => 0.525, 's' => 1.15],
+                ],
+            ],
+            'agya' => [
+                'lateral' => '/images/vehicles/perfil-90/agya.webp',
+                'wheels' => [
+                    ['cx' => 0.195, 'cy' => 0.745, 'rH' => 0.158],
+                    ['cx' => 0.835, 'cy' => 0.745, 'rH' => 0.158],
+                ],
+                'headlights' => [
+                    ['x' => 0.165, 'y' => 0.490, 's' => 0.80],
+                    ['x' => 0.425, 'y' => 0.505, 's' => 1.10],
+                ],
+            ],
+            'rav4' => [
+                'lateral' => '/images/vehicles/perfil-90/rav4.webp',
+                'wheels' => [
+                    ['cx' => 0.198, 'cy' => 0.695, 'rH' => 0.165],
+                    ['cx' => 0.778, 'cy' => 0.695, 'rH' => 0.165],
+                ],
+                'headlights' => [
+                    ['x' => 0.095, 'y' => 0.445, 's' => 0.85],
+                    ['x' => 0.215, 'y' => 0.460, 's' => 1.15],
+                ],
+            ],
+            'hilux-cabina-simple' => [
+                'lateral' => '/images/vehicles/perfil-90/hilux-cabina-simple.webp',
+                'wheels' => [
+                    ['cx' => 0.190, 'cy' => 0.685, 'rH' => 0.140],
+                    ['cx' => 0.760, 'cy' => 0.685, 'rH' => 0.140],
+                ],
+                'headlights' => [
+                    ['x' => 0.090, 'y' => 0.455, 's' => 0.80],
+                    ['x' => 0.220, 'y' => 0.455, 's' => 1.10],
+                ],
+            ],
+            'raize' => [
+                'lateral' => '/images/vehicles/perfil-90/raize.webp',
+                'wheels' => [
+                    ['cx' => 0.195, 'cy' => 0.715, 'rH' => 0.168],
+                    ['cx' => 0.818, 'cy' => 0.715, 'rH' => 0.168],
+                ],
+                'headlights' => [
+                    ['x' => 0.125, 'y' => 0.425, 's' => 0.80],
+                    ['x' => 0.400, 'y' => 0.425, 's' => 1.15],
+                ],
+            ],
+            'land-cruiser-prado' => [
+                'lateral' => '/images/vehicles/perfil-90/land-cruiser-prado.webp',
+                'wheels' => [
+                    ['cx' => 0.190, 'cy' => 0.695, 'rH' => 0.175],
+                    ['cx' => 0.775, 'cy' => 0.695, 'rH' => 0.175],
+                ],
+                'headlights' => [
+                    ['x' => 0.045, 'y' => 0.425, 's' => 0.85],
+                    ['x' => 0.175, 'y' => 0.425, 's' => 1.15],
+                ],
+            ],
+            'rush' => [
+                'lateral' => '/images/vehicles/perfil-90/rush.webp',
+                'wheels' => [
+                    ['cx' => 0.180, 'cy' => 0.720, 'rH' => 0.170],
+                    ['cx' => 0.782, 'cy' => 0.720, 'rH' => 0.170],
+                ],
+                'headlights' => [
+                    ['x' => 0.055, 'y' => 0.490, 's' => 0.80],
+                    ['x' => 0.245, 'y' => 0.495, 's' => 1.15],
+                ],
+            ],
+            'land-cruiser-300' => [
+                'lateral' => '/images/vehicles/perfil-90/land-cruiser-300.webp',
+                'wheels' => [
+                    ['cx' => 0.188, 'cy' => 0.710, 'rH' => 0.165],
+                    ['cx' => 0.758, 'cy' => 0.710, 'rH' => 0.165],
+                ],
+                'headlights' => [
+                    ['x' => 0.095, 'y' => 0.460, 's' => 0.85],
+                    ['x' => 0.365, 'y' => 0.465, 's' => 1.15],
+                ],
+            ],
+            'fortuner' => [
+                'lateral' => '/images/vehicles/perfil-90/fortuner.webp',
+                'wheels' => [
+                    ['cx' => 0.215, 'cy' => 0.710, 'rH' => 0.165],
+                    ['cx' => 0.785, 'cy' => 0.710, 'rH' => 0.165],
+                ],
+                'headlights' => [
+                    ['x' => 0.155, 'y' => 0.425, 's' => 0.85],
+                    ['x' => 0.425, 'y' => 0.425, 's' => 1.15],
+                ],
+            ],
+            'hiace' => [
+                'lateral' => '/images/vehicles/perfil-90/hiace.webp',
+                'wheels' => [
+                    ['cx' => 0.232, 'cy' => 0.760, 'rH' => 0.155],
+                    ['cx' => 0.768, 'cy' => 0.760, 'rH' => 0.155],
+                ],
+                'headlights' => [
+                    ['x' => 0.105, 'y' => 0.505, 's' => 0.85],
+                    ['x' => 0.265, 'y' => 0.515, 's' => 1.15],
+                ],
+            ],
+        ];
+    }
+
     public function render()
     {
         $brand = Brand::where('slug', 'toyota')->first();
@@ -103,6 +258,7 @@ class ToyotaLanding extends Component
             'categories' => $categories,
             'vehicles' => $vehicles,
             'branches' => $branches,
+            'motionMap' => $this->vehicleMotionMap(),
         ])->layoutData([
             'title' => 'Toyota Paraguay • Modelos 0 Km | CONSUR S.A. Concesionario Oficial',
             'description' => 'Descubrí todos los modelos 0 Km de Toyota en CONSUR S.A.: Hilux, Corolla Cross, RAV4, Fortuner, Land Cruiser Prado y más. Servicio técnico oficial y sucursales en Paraguay.',

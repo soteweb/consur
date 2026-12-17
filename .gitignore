@@ -24,6 +24,8 @@
 !/storage/app/public/.gitkeep
 /public/images/vehicles/*
 !/public/images/vehicles/.gitkeep
+!/public/images/vehicles/perfil-90/
+!/public/images/vehicles/perfil-90/*.webp
 /public/images/instagram/*
 !/public/images/instagram/.gitkeep
 /vendor

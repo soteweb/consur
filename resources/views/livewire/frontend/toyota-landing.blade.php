@@ -136,12 +136,47 @@
                                     </span>
                                 </div>
 
-                                <!-- Imagen del Vehículo (230x110) con Zoom Suave -->
-                                <a href="{{ route('vehiculo.detalle', $veh->slug) }}" class="w-full h-full flex items-center justify-center pt-2">
-                                    <img src="{{ $veh->primary_image_url }}" 
-                                         alt="{{ $veh->full_name }}" 
-                                         loading="lazy"
-                                         class="w-[230px] h-[110px] max-w-[230px] max-h-[110px] object-contain filter drop-shadow-md group-hover:scale-105 transition-transform duration-500">
+                                <!-- Imagen del Vehículo (230x110) con Entrada Rodando (perfil-90) y Luces LED en Hover -->
+                                @php
+                                    $motion = $motionMap[$veh->slug] ?? null;
+                                @endphp
+                                <a href="{{ route('vehiculo.detalle', $veh->slug) }}"
+                                   wire:key="toyota-stage-{{ $selectedCategory }}-{{ $veh->id }}"
+                                   class="toyota-card-stage relative w-full h-full flex items-center justify-center pt-2"
+                                   data-slug="{{ $veh->slug }}"
+                                   data-parked="{{ $veh->primary_image_url }}"
+                                   @if($motion)
+                                       x-data="{}"
+                                       x-init="window.initToyotaRollStage && window.initToyotaRollStage($el)"
+                                   @endif>
+                                    <div class="relative w-[230px] h-[110px] max-w-[230px] max-h-[110px] group-hover:scale-105 transition-transform duration-500">
+                                        {{-- Imagen oficial 3/4 (visible en reposo y como fallback instantáneo) --}}
+                                        <img src="{{ $veh->primary_image_url }}"
+                                             alt="{{ $veh->full_name }}"
+                                             loading="lazy"
+                                             class="toyota-parked-img w-full h-full object-contain filter drop-shadow-md">
+
+                                        @if($motion)
+                                            {{-- Ópticas LED calibradas: se encienden al apuntar con el mouse sobre la tarjeta --}}
+                                            @foreach($motion['headlights'] as $hl)
+                                                <span class="toyota-card-led pointer-events-none absolute"
+                                                      style="left: {{ $hl['x'] * 100 }}%; top: {{ $hl['y'] * 100 }}%; --lamp-scale: {{ $hl['s'] ?? 1 }};">
+                                                    <span class="toyota-card-led-beam"></span>
+                                                    <span class="toyota-card-led-halo"></span>
+                                                    <span class="toyota-card-led-streak"></span>
+                                                    <span class="toyota-card-led-core"></span>
+                                                </span>
+                                            @endforeach
+
+                                            {{-- Reflejo sutil en el piso al encender luces --}}
+                                            <span class="toyota-card-floor-glow pointer-events-none absolute"></span>
+                                        @endif
+                                    </div>
+
+                                    @if($motion)
+                                        {{-- Canvas a ancho completo de la tarjeta para que el vehículo ruede desde el borde derecho real --}}
+                                        <canvas class="toyota-roll-canvas pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mt-1 w-full h-[110px] opacity-0"></canvas>
+                                    @endif
                                 </a>
                             </div>
 
@@ -652,5 +687,353 @@
 
         </div>
     </section>
+
+    {{-- Configuración calibrada de ruedas (perfil-90) y luces LED para /toyota --}}
+    <script type="application/json" id="toyota-motion-config">
+        {!! json_encode($motionMap, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+
+    <style>
+        .toyota-card-led {
+            transform: translate(-50%, -50%) scale(calc(var(--lamp-scale, 1) * 0.6));
+            width: 0;
+            height: 0;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.85, 0.3, 1);
+        }
+        .group:hover .toyota-card-led,
+        .group:focus-within .toyota-card-led {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(var(--lamp-scale, 1));
+        }
+        .toyota-card-led-core {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 11px;
+            height: 8px;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            background: radial-gradient(circle, #ffffff 0%, #e0f6ff 55%, rgba(186, 230, 253, 0) 100%);
+            box-shadow:
+                0 0 10px 3px rgba(255, 255, 255, 0.98),
+                0 0 22px 6px rgba(56, 189, 248, 0.65);
+        }
+        .toyota-card-led-halo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 52px;
+            height: 32px;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(186, 230, 253, 0.55) 36%, rgba(56, 189, 248, 0.16) 65%, transparent 100%);
+            mix-blend-mode: screen;
+        }
+        .toyota-card-led-streak {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 72px;
+            height: 2.5px;
+            transform: translate(-50%, -50%) rotate(-4deg);
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.55) 28%, rgba(255, 255, 255, 0.98) 50%, rgba(186, 230, 253, 0.55) 72%, transparent 100%);
+            filter: blur(0.5px);
+        }
+        .toyota-card-led-beam {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 82px;
+            height: 50px;
+            transform: translate(-74%, -18%) rotate(-14deg);
+            background: radial-gradient(ellipse at 72% 28%, rgba(224, 242, 254, 0.55) 0%, rgba(125, 211, 252, 0.18) 45%, transparent 75%);
+            filter: blur(4px);
+        }
+        .toyota-card-floor-glow {
+            left: 0%;
+            bottom: 4%;
+            width: 46%;
+            height: 24%;
+            border-radius: 9999px;
+            background: radial-gradient(ellipse at center, rgba(186, 230, 253, 0.55) 0%, rgba(56, 189, 248, 0.18) 50%, transparent 80%);
+            filter: blur(8px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .group:hover .toyota-card-floor-glow,
+        .group:focus-within .toyota-card-floor-glow {
+            opacity: 1;
+        }
+    </style>
+
+    <script>
+        (function () {
+            const imgCache = new Map();
+            let motionMap = null;
+            let observer = null;
+            let batchStagger = 0;
+            let batchResetTimer = null;
+
+            function getMotionMap() {
+                if (motionMap) {
+                    return motionMap;
+                }
+                const el = document.getElementById('toyota-motion-config');
+                if (el) {
+                    try {
+                        motionMap = JSON.parse(el.textContent || '{}');
+                    } catch (e) {
+                        motionMap = {};
+                    }
+                } else {
+                    motionMap = {};
+                }
+                return motionMap;
+            }
+
+            function loadImage(src) {
+                if (!src) {
+                    return Promise.resolve(null);
+                }
+                if (imgCache.has(src)) {
+                    return imgCache.get(src);
+                }
+                const p = new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => resolve(null);
+                    img.src = src;
+                });
+                imgCache.set(src, p);
+                return p;
+            }
+
+            function computeContain(img, w, h) {
+                const ia = img.naturalWidth / img.naturalHeight;
+                const ba = w / h;
+                if (ia > ba) {
+                    const drawW = w;
+                    const drawH = w / ia;
+                    return { drawW, drawH, baseX: 0, baseY: (h - drawH) / 2 };
+                }
+                const drawH = h;
+                const drawW = h * ia;
+                return { drawW, drawH, baseX: (w - drawW) / 2, baseY: 0 };
+            }
+
+            function drawLayer(ctx, img, wheels, boxW, boxH, originX, offsetX, wheelAngle, pitchDeg, alpha, scaleX) {
+                if (!img || alpha <= 0.001) {
+                    return;
+                }
+                const { drawW, drawH, baseX: relX, baseY } = computeContain(img, boxW, boxH);
+                const baseX = originX + relX;
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
+
+                const pivotX = baseX + drawW * 0.48 + offsetX;
+                const pivotY = baseY + drawH * 0.72;
+                ctx.translate(pivotX, pivotY);
+                if (scaleX !== 1) {
+                    ctx.scale(scaleX, 1);
+                }
+                if (pitchDeg) {
+                    ctx.rotate((pitchDeg * Math.PI) / 180);
+                }
+                ctx.translate(-pivotX + offsetX, -pivotY);
+
+                ctx.drawImage(img, baseX, baseY, drawW, drawH);
+
+                // Giro circular exacto de las ruedas sobre el perfil 90°
+                if (wheels && wheels.length && Math.abs(wheelAngle) > 0.0005) {
+                    for (const w of wheels) {
+                        const cx = baseX + drawW * w.cx;
+                        const cy = baseY + drawH * w.cy;
+                        const r = drawH * w.rH;
+                        if (r < 2) {
+                            continue;
+                        }
+
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                        ctx.clip();
+
+                        ctx.translate(cx, cy);
+                        ctx.rotate(wheelAngle);
+                        ctx.translate(-cx, -cy);
+                        ctx.drawImage(img, baseX, baseY, drawW, drawH);
+                        ctx.restore();
+
+                        // Sombra fija superior del guardabarros
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                        ctx.clip();
+                        const grad = ctx.createLinearGradient(cx, cy - r, cx, cy - r * 0.25);
+                        grad.addColorStop(0, 'rgba(15, 23, 42, 0.22)');
+                        grad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.fillRect(cx - r, cy - r, r * 2, r * 0.85);
+                        ctx.restore();
+                    }
+                }
+
+                ctx.restore();
+            }
+
+            async function playCardRoll(stageEl, delay) {
+                if (stageEl.dataset.rollStarted === '1') {
+                    return;
+                }
+                stageEl.dataset.rollStarted = '1';
+
+                const slug = stageEl.dataset.slug;
+                const parkedSrc = stageEl.dataset.parked;
+                const cfg = getMotionMap()[slug];
+                const canvas = stageEl.querySelector('.toyota-roll-canvas');
+                const parkedImgEl = stageEl.querySelector('.toyota-parked-img');
+
+                if (!cfg || !cfg.lateral || !canvas || !parkedImgEl) {
+                    return;
+                }
+
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    return;
+                }
+
+                const [lateralImg, parkedImg] = await Promise.all([
+                    loadImage(cfg.lateral),
+                    loadImage(parkedSrc),
+                ]);
+
+                if (!lateralImg || !parkedImg || !stageEl.isConnected) {
+                    return;
+                }
+
+                const rect = canvas.getBoundingClientRect();
+                const cssW = Math.max(Math.round(rect.width) || 340, 230);
+                const cssH = 110;
+                const carBoxW = 230;
+                const carBoxH = 110;
+                const originX = (cssW - carBoxW) / 2;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(cssW * dpr);
+                canvas.height = Math.round(cssH * dpr);
+                const ctx = canvas.getContext('2d');
+
+                parkedImgEl.style.opacity = '0';
+                canvas.style.opacity = '1';
+
+                // Arranca completamente fuera del borde derecho real de la tarjeta
+                const startOffset = cssW - originX + 24;
+                const wheelRadiusPx = (cfg.wheels && cfg.wheels.length)
+                    ? carBoxH * cfg.wheels[0].rH
+                    : carBoxH * 0.16;
+
+                const totalDuration = 1500;
+                const startTime = performance.now() + delay;
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.clearRect(0, 0, cssW, cssH);
+
+                const step = (now) => {
+                    if (!stageEl.isConnected) {
+                        return;
+                    }
+                    const elapsed = now - startTime;
+                    if (elapsed < 0) {
+                        requestAnimationFrame(step);
+                        return;
+                    }
+
+                    const t = Math.min(elapsed / totalDuration, 1);
+
+                    // Fase 1 (0 -> 0.78): entra de frente desde la derecha con giro real de ruedas
+                    const rollEnd = 0.78;
+                    const tRoll = Math.min(t / rollEnd, 1);
+                    const easedRoll = 1 - Math.pow(1 - tRoll, 3.2);
+                    const offsetX = startOffset * (1 - easedRoll);
+
+                    const distanceTraveled = startOffset - offsetX;
+                    const wheelAngle = -(distanceTraveled / Math.max(wheelRadiusPx, 8));
+
+                    let pitchDeg = 0;
+                    if (tRoll > 0.66 && tRoll < 1) {
+                        const bt = (tRoll - 0.66) / 0.34;
+                        pitchDeg = -Math.sin(bt * Math.PI) * 0.9 * (1 - bt * 0.35);
+                    }
+
+                    // Fase 2 (0.74 -> 1.00): transición suave de perfil 90° -> vista 3/4 estacionada
+                    let blend = 0;
+                    if (t > 0.74) {
+                        const m = Math.min((t - 0.74) / 0.26, 1);
+                        blend = m * m * (3 - 2 * m);
+                    }
+
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.clearRect(0, 0, cssW, cssH);
+
+                    if (blend < 1) {
+                        drawLayer(ctx, lateralImg, cfg.wheels, carBoxW, carBoxH, originX, offsetX, wheelAngle, pitchDeg, 1 - blend, 1 - blend * 0.045);
+                    }
+                    if (blend > 0) {
+                        drawLayer(ctx, parkedImg, [], carBoxW, carBoxH, originX, offsetX * 0.25, 0, pitchDeg * 0.45, blend, 1.03 - blend * 0.03);
+                    }
+
+                    if (t < 1) {
+                        requestAnimationFrame(step);
+                    } else {
+                        parkedImgEl.style.opacity = '1';
+                        canvas.style.opacity = '0';
+                        ctx.clearRect(0, 0, cssW, cssH);
+                    }
+                };
+
+                requestAnimationFrame(step);
+            }
+
+            function ensureObserver() {
+                if (observer) {
+                    return observer;
+                }
+                if (!('IntersectionObserver' in window)) {
+                    return null;
+                }
+                observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            observer.unobserve(el);
+                            const delay = Math.min(batchStagger, 5) * 140;
+                            batchStagger++;
+                            clearTimeout(batchResetTimer);
+                            batchResetTimer = setTimeout(() => {
+                                batchStagger = 0;
+                            }, 280);
+                            playCardRoll(el, delay);
+                        }
+                    });
+                }, { threshold: 0.15 });
+                return observer;
+            }
+
+            window.initToyotaRollStage = function (el) {
+                if (!el || el.dataset.rollObserved === '1') {
+                    return;
+                }
+                el.dataset.rollObserved = '1';
+                const obs = ensureObserver();
+                if (obs) {
+                    obs.observe(el);
+                } else {
+                    playCardRoll(el, 0);
+                }
+            };
+        })();
+    </script>
 </div>
 
