@@ -242,10 +242,10 @@ class PosventaPageSeeder extends Seeder
                     <div class="absolute top-0 left-0 right-0 h-1 bg-transparent group-hover:bg-[#eb0a1e] transition-colors"></div>
 
                     <div>
-                        <div class="aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-neutral-800 border-b border-slate-100 dark:border-neutral-800">
-                            <img src="/images/pages/posventa-tallermovil.jpg"
+                        <div class="aspect-[16/10] overflow-hidden bg-gradient-to-b from-slate-50 to-slate-100 dark:from-neutral-800 dark:to-neutral-900 border-b border-slate-100 dark:border-neutral-800 flex items-center justify-center p-4">
+                            <img src="/images/home/consurmovil.webp"
                                  alt="Taller Móvil CONSUR"
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                                 class="w-full h-full object-contain drop-shadow-xl group-hover:scale-105 transition-transform duration-700">
                         </div>
                         <div class="p-8 space-y-3">
                             <span class="text-[10px] font-bold uppercase tracking-widest text-[#eb0a1e] block">
