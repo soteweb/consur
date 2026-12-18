@@ -77,8 +77,8 @@ class ToyotaLanding extends Component
             'hilux' => [
                 'lateral' => '/images/vehicles/perfil-90/hilux.webp',
                 'wheels' => [
-                    ['cx' => 0.190, 'cy' => 0.680, 'rH' => 0.150],
-                    ['cx' => 0.768, 'cy' => 0.680, 'rH' => 0.150],
+                    ['cx' => 0.188, 'cy' => 0.708, 'rH' => 0.125],
+                    ['cx' => 0.778, 'cy' => 0.708, 'rH' => 0.125],
                 ],
                 'headlights' => [
                     ['x' => 0.055, 'y' => 0.440, 's' => 0.85],
@@ -88,8 +88,8 @@ class ToyotaLanding extends Component
             'corolla-cross' => [
                 'lateral' => '/images/vehicles/perfil-90/corolla-cross.webp',
                 'wheels' => [
-                    ['cx' => 0.212, 'cy' => 0.685, 'rH' => 0.165],
-                    ['cx' => 0.795, 'cy' => 0.685, 'rH' => 0.165],
+                    ['cx' => 0.209, 'cy' => 0.720, 'rH' => 0.132],
+                    ['cx' => 0.799, 'cy' => 0.720, 'rH' => 0.132],
                 ],
                 'headlights' => [
                     ['x' => 0.075, 'y' => 0.470, 's' => 0.80],
@@ -99,8 +99,8 @@ class ToyotaLanding extends Component
             'yaris-cross' => [
                 'lateral' => '/images/vehicles/perfil-90/yaris-cross.webp',
                 'wheels' => [
-                    ['cx' => 0.200, 'cy' => 0.675, 'rH' => 0.165],
-                    ['cx' => 0.785, 'cy' => 0.675, 'rH' => 0.165],
+                    ['cx' => 0.209, 'cy' => 0.712, 'rH' => 0.132],
+                    ['cx' => 0.795, 'cy' => 0.712, 'rH' => 0.132],
                 ],
                 'headlights' => [
                     ['x' => 0.095, 'y' => 0.435, 's' => 0.80],
@@ -110,8 +110,8 @@ class ToyotaLanding extends Component
             'corolla' => [
                 'lateral' => '/images/vehicles/perfil-90/corolla.webp',
                 'wheels' => [
-                    ['cx' => 0.202, 'cy' => 0.655, 'rH' => 0.150],
-                    ['cx' => 0.780, 'cy' => 0.655, 'rH' => 0.150],
+                    ['cx' => 0.209, 'cy' => 0.675, 'rH' => 0.125],
+                    ['cx' => 0.785, 'cy' => 0.675, 'rH' => 0.125],
                 ],
                 'headlights' => [
                     ['x' => 0.175, 'y' => 0.490, 's' => 0.85],
@@ -121,8 +121,8 @@ class ToyotaLanding extends Component
             'agya' => [
                 'lateral' => '/images/vehicles/perfil-90/agya.webp',
                 'wheels' => [
-                    ['cx' => 0.195, 'cy' => 0.745, 'rH' => 0.158],
-                    ['cx' => 0.835, 'cy' => 0.745, 'rH' => 0.158],
+                    ['cx' => 0.200, 'cy' => 0.768, 'rH' => 0.128],
+                    ['cx' => 0.824, 'cy' => 0.768, 'rH' => 0.128],
                 ],
                 'headlights' => [
                     ['x' => 0.165, 'y' => 0.490, 's' => 0.80],
@@ -132,8 +132,8 @@ class ToyotaLanding extends Component
             'rav4' => [
                 'lateral' => '/images/vehicles/perfil-90/rav4.webp',
                 'wheels' => [
-                    ['cx' => 0.198, 'cy' => 0.695, 'rH' => 0.165],
-                    ['cx' => 0.778, 'cy' => 0.695, 'rH' => 0.165],
+                    ['cx' => 0.200, 'cy' => 0.728, 'rH' => 0.132],
+                    ['cx' => 0.789, 'cy' => 0.728, 'rH' => 0.132],
                 ],
                 'headlights' => [
                     ['x' => 0.095, 'y' => 0.445, 's' => 0.85],
@@ -143,8 +143,8 @@ class ToyotaLanding extends Component
             'hilux-cabina-simple' => [
                 'lateral' => '/images/vehicles/perfil-90/hilux-cabina-simple.webp',
                 'wheels' => [
-                    ['cx' => 0.190, 'cy' => 0.685, 'rH' => 0.140],
-                    ['cx' => 0.760, 'cy' => 0.685, 'rH' => 0.140],
+                    ['cx' => 0.192, 'cy' => 0.708, 'rH' => 0.112],
+                    ['cx' => 0.752, 'cy' => 0.708, 'rH' => 0.112],
                 ],
                 'headlights' => [
                     ['x' => 0.090, 'y' => 0.455, 's' => 0.80],
@@ -154,8 +154,8 @@ class ToyotaLanding extends Component
             'raize' => [
                 'lateral' => '/images/vehicles/perfil-90/raize.webp',
                 'wheels' => [
-                    ['cx' => 0.195, 'cy' => 0.715, 'rH' => 0.168],
-                    ['cx' => 0.818, 'cy' => 0.715, 'rH' => 0.168],
+                    ['cx' => 0.196, 'cy' => 0.746, 'rH' => 0.134],
+                    ['cx' => 0.818, 'cy' => 0.746, 'rH' => 0.134],
                 ],
                 'headlights' => [
                     ['x' => 0.125, 'y' => 0.425, 's' => 0.80],
@@ -165,8 +165,8 @@ class ToyotaLanding extends Component
             'land-cruiser-prado' => [
                 'lateral' => '/images/vehicles/perfil-90/land-cruiser-prado.webp',
                 'wheels' => [
-                    ['cx' => 0.190, 'cy' => 0.695, 'rH' => 0.175],
-                    ['cx' => 0.775, 'cy' => 0.695, 'rH' => 0.175],
+                    ['cx' => 0.188, 'cy' => 0.726, 'rH' => 0.140],
+                    ['cx' => 0.785, 'cy' => 0.726, 'rH' => 0.140],
                 ],
                 'headlights' => [
                     ['x' => 0.045, 'y' => 0.425, 's' => 0.85],
@@ -176,8 +176,8 @@ class ToyotaLanding extends Component
             'rush' => [
                 'lateral' => '/images/vehicles/perfil-90/rush.webp',
                 'wheels' => [
-                    ['cx' => 0.180, 'cy' => 0.720, 'rH' => 0.170],
-                    ['cx' => 0.782, 'cy' => 0.720, 'rH' => 0.170],
+                    ['cx' => 0.184, 'cy' => 0.750, 'rH' => 0.136],
+                    ['cx' => 0.778, 'cy' => 0.750, 'rH' => 0.136],
                 ],
                 'headlights' => [
                     ['x' => 0.055, 'y' => 0.490, 's' => 0.80],
@@ -187,8 +187,8 @@ class ToyotaLanding extends Component
             'land-cruiser-300' => [
                 'lateral' => '/images/vehicles/perfil-90/land-cruiser-300.webp',
                 'wheels' => [
-                    ['cx' => 0.188, 'cy' => 0.710, 'rH' => 0.165],
-                    ['cx' => 0.758, 'cy' => 0.710, 'rH' => 0.165],
+                    ['cx' => 0.191, 'cy' => 0.748, 'rH' => 0.130],
+                    ['cx' => 0.771, 'cy' => 0.748, 'rH' => 0.130],
                 ],
                 'headlights' => [
                     ['x' => 0.095, 'y' => 0.460, 's' => 0.85],
@@ -198,8 +198,8 @@ class ToyotaLanding extends Component
             'fortuner' => [
                 'lateral' => '/images/vehicles/perfil-90/fortuner.webp',
                 'wheels' => [
-                    ['cx' => 0.215, 'cy' => 0.710, 'rH' => 0.165],
-                    ['cx' => 0.785, 'cy' => 0.710, 'rH' => 0.165],
+                    ['cx' => 0.214, 'cy' => 0.744, 'rH' => 0.130],
+                    ['cx' => 0.792, 'cy' => 0.744, 'rH' => 0.130],
                 ],
                 'headlights' => [
                     ['x' => 0.155, 'y' => 0.425, 's' => 0.85],
@@ -209,8 +209,8 @@ class ToyotaLanding extends Component
             'hiace' => [
                 'lateral' => '/images/vehicles/perfil-90/hiace.webp',
                 'wheels' => [
-                    ['cx' => 0.232, 'cy' => 0.760, 'rH' => 0.155],
-                    ['cx' => 0.768, 'cy' => 0.760, 'rH' => 0.155],
+                    ['cx' => 0.232, 'cy' => 0.766, 'rH' => 0.128],
+                    ['cx' => 0.768, 'cy' => 0.766, 'rH' => 0.128],
                 ],
                 'headlights' => [
                     ['x' => 0.105, 'y' => 0.505, 's' => 0.85],
