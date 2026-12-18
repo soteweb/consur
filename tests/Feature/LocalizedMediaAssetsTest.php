@@ -119,6 +119,45 @@ class LocalizedMediaAssetsTest extends TestCase
         $response->assertSee('<span>Contactános</span>', false);
     }
 
+    public function test_seguros_page_updates_buttons_logo_order_and_consur_copy(): void
+    {
+        $this->seed(\Database\Seeders\SegurosPageSeeder::class);
+
+        $migration = require database_path('migrations/2026_12_18_162431_update_seguros_buttons_logos_and_copy.php');
+        $migration->up();
+
+        $seguros = \App\Models\Page::where('slug', 'seguros')->firstOrFail();
+        $html = (string) $seguros->content;
+
+        $this->assertStringContainsString('<span>Contactános</span>', $html);
+        $this->assertStringContainsString('<span>Cobertura</span>', $html);
+        $this->assertStringNotContainsString('Solicitar Asesoría Ahora', $html);
+        $this->assertStringNotContainsString('Ver Ramas de Cobertura', $html);
+        $this->assertStringNotContainsString('seg-laagricola.png', $html);
+        $this->assertStringNotContainsString('La Agrícola', $html);
+        $this->assertStringContainsString('totalItems: 6,', $html);
+        $this->assertStringContainsString('con el respaldo integral de CONSUR.', $html);
+        $this->assertStringNotContainsString('CONSUR S.A.', $html);
+        $this->assertStringNotContainsString('Consur S.A.', $html);
+
+        $order = [
+            '/images/pages/seg-royal.png',
+            '/images/pages/seg-sudameris.png',
+            '/images/pages/seg-consolidada.png',
+            '/images/pages/seg-mapfre.png',
+            '/images/pages/seg-deleste.png',
+            '/images/pages/seg-aseguradora-5.png',
+        ];
+
+        $prevPos = -1;
+        foreach ($order as $logo) {
+            $pos = strpos($html, $logo);
+            $this->assertNotFalse($pos, "Missing logo: {$logo}");
+            $this->assertGreaterThan($prevPos, $pos, "Logo out of order: {$logo}");
+            $prevPos = $pos;
+        }
+    }
+
     public function test_localization_migration_replaces_legacy_external_urls_in_database(): void
     {
         Setting::set('logo_image_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png', 'branding');

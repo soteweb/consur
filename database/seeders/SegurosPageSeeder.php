@@ -181,15 +181,15 @@ class SegurosPageSeeder extends Seeder
 
                     <div data-aos="fade-up" data-aos-delay="250"
                          class="pt-4 flex flex-wrap items-center gap-4">
-                        <a href="https://wa.me/595984222297?text=Hola%20Consur%20Broker%20de%20Seguros,%20quisiera%20solicitar%20asesoramiento%20sobre%20p%C3%B3lizas."
+                        <a href="https://wa.me/595985204106?text=Hola%20Consur%20Broker%20de%20Seguros,%20quisiera%20solicitar%20asesoramiento%20sobre%20p%C3%B3lizas."
                            target="_blank" rel="noopener"
                            class="inline-flex items-center gap-3 bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase tracking-widest px-8 py-4 transition-colors duration-200 shadow-lg shadow-red-600/20">
                             <i class="fab fa-whatsapp text-base"></i>
-                            <span>Solicitar Asesoría Ahora</span>
+                            <span>Contactános</span>
                         </a>
                         <a href="#coberturas"
                            class="inline-flex items-center gap-2.5 bg-transparent hover:bg-slate-100 dark:hover:bg-neutral-900 text-slate-900 dark:text-white font-bold text-xs uppercase tracking-widest px-7 py-4 transition-colors duration-200 border border-slate-300 dark:border-neutral-700">
-                            <span>Ver Ramas de Cobertura</span>
+                            <span>Cobertura</span>
                             <i class="fas fa-arrow-down text-[10px] text-red-600"></i>
                         </a>
                     </div>
@@ -223,7 +223,7 @@ class SegurosPageSeeder extends Seeder
                                     Gestión Ágil de Siniestros
                                 </h3>
                                 <p class="text-xs sm:text-sm text-slate-500 dark:text-neutral-400 mt-1 leading-relaxed">
-                                    Acompañamiento directo ante cualquier eventualidad, agilizando trámites y talleres oficiales con el respaldo integral de Consur S.A.
+                                    Acompañamiento directo ante cualquier eventualidad, agilizando trámites y talleres oficiales con el respaldo integral de CONSUR.
                                 </p>
                             </div>
                         </div>
@@ -566,11 +566,11 @@ class SegurosPageSeeder extends Seeder
                 <div class="flex items-center transition-transform duration-500 ease-out"
                      :style="`transform: translateX(-${currentSlide * (100 / itemsPerPage)}%);`">
 
-                    <!-- 1. La Consolidada -->
+                    <!-- 1. Royal Seguros -->
                     <div class="flex-shrink-0 px-4" :style="`width: ${100 / itemsPerPage}%;`">
                         <div class="h-28 border-b-2 border-transparent hover:border-red-600 bg-slate-50/70 dark:bg-white/[0.03] px-6 flex items-center justify-center transition-all duration-300 group">
-                            <img src="/images/pages/seg-consolidada.png"
-                                 alt="La Consolidada de Seguros"
+                            <img src="/images/pages/seg-royal.png"
+                                 alt="Royal Seguros"
                                  class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 dark:brightness-110">
                         </div>
                     </div>
@@ -584,11 +584,11 @@ class SegurosPageSeeder extends Seeder
                         </div>
                     </div>
 
-                    <!-- 3. Aseguradora del Este -->
+                    <!-- 3. La Consolidada -->
                     <div class="flex-shrink-0 px-4" :style="`width: ${100 / itemsPerPage}%;`">
                         <div class="h-28 border-b-2 border-transparent hover:border-red-600 bg-slate-50/70 dark:bg-white/[0.03] px-6 flex items-center justify-center transition-all duration-300 group">
-                            <img src="/images/pages/seg-deleste.png"
-                                 alt="Aseguradora del Este"
+                            <img src="/images/pages/seg-consolidada.png"
+                                 alt="La Consolidada de Seguros"
                                  class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 dark:brightness-110">
                         </div>
                     </div>
@@ -602,11 +602,11 @@ class SegurosPageSeeder extends Seeder
                         </div>
                     </div>
 
-                    <!-- 5. Royal Seguros -->
+                    <!-- 5. Aseguradora del Este -->
                     <div class="flex-shrink-0 px-4" :style="`width: ${100 / itemsPerPage}%;`">
                         <div class="h-28 border-b-2 border-transparent hover:border-red-600 bg-slate-50/70 dark:bg-white/[0.03] px-6 flex items-center justify-center transition-all duration-300 group">
-                            <img src="/images/pages/seg-royal.png"
-                                 alt="Royal Seguros"
+                            <img src="/images/pages/seg-deleste.png"
+                                 alt="Aseguradora del Este"
                                  class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 dark:brightness-110">
                         </div>
                     </div>
