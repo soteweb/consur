@@ -29,6 +29,9 @@ class LocalizedMediaAssetsTest extends TestCase
         $landing->assertDontSee('en Paraguay con el respaldo de');
         $landing->assertSee('Vehículos, repuestos y accesorios con <strong>garantía y respaldo CONSUR</strong>', false);
         $landing->assertDontSee('Vehículos y productos con <strong>Garantía Oficial, Taller Móvil y Servicio Posventa CONSUR S.A.</strong>', false);
+        $landing->assertSee('id="widget-chattigo"', false);
+        $landing->assertSee('title="consur6572-13550-webchat@wc"', false);
+        $landing->assertDontSee('¿En qué te ayudamos?');
 
         foreach (array_keys((new OmodaJaecoo())->getModelsCatalog()) as $slug) {
             $response = $this->get('/omoda-jaecoo/' . $slug);
