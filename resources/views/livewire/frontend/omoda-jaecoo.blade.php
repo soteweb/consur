@@ -321,7 +321,7 @@
                 </h1>
 
                 <p data-aos="fade-up" data-aos-delay="250" class="text-sm sm:text-[15px] text-slate-300 font-light leading-relaxed max-w-lg mb-8">
-                    Descubrí la gama oficial <strong class="font-medium text-white">OMODA &amp; JAECOO</strong> en Paraguay con el respaldo de <strong class="font-medium text-white">CONSUR S.A.</strong>
+                    Descubrí la gama oficial <strong class="font-medium text-white">OMODA &amp; JAECOO</strong> en Paraguay.
                 </p>
 
                 <!-- CTAs -->
@@ -335,7 +335,7 @@
                        target="_blank"
                        class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/25 text-[11px] font-semibold uppercase tracking-[0.16em] backdrop-blur-sm transition hover:-translate-y-0.5">
                         <i class="fab fa-whatsapp text-emerald-400 text-sm"></i>
-                        <span>Consultar por WhatsApp</span>
+                        <span>Contactános</span>
                     </a>
                 </div>
 

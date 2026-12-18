@@ -25,6 +25,8 @@ class LocalizedMediaAssetsTest extends TestCase
         $landing->assertSee('Contactános');
         $landing->assertDontSee('Servicio Técnico &amp; Posventa Oficial');
         $landing->assertDontSee('Posventa OMODA &amp; JAECOO');
+        $landing->assertDontSee('Consultar por WhatsApp');
+        $landing->assertDontSee('en Paraguay con el respaldo de');
 
         foreach (array_keys((new OmodaJaecoo())->getModelsCatalog()) as $slug) {
             $response = $this->get('/omoda-jaecoo/' . $slug);
