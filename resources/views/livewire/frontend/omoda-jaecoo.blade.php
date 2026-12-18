@@ -721,10 +721,10 @@
 
                         <div>
                             <h2 class="oj-heading text-2xl sm:text-4xl lg:text-5xl text-white font-light uppercase tracking-wide leading-tight">
-                                Servicio Técnico &amp; Posventa Oficial <span class="font-normal text-[#67b0c4]">OMODA &amp; JAECOO</span>
+                                Servicio Posventa <span class="font-normal text-[#67b0c4]">OMODA &amp; JAECOO</span>
                             </h2>
                             <p class="mt-4 text-sm sm:text-base text-slate-300 font-light leading-relaxed max-w-3xl">
-                                Contamos con un equipo especializado para el diagnóstico y evaluación de tu vehículo con el respaldo del Grupo Toyotoshi.
+                                Diagnóstico y evaluación de tu vehículo
                             </p>
                         </div>
                     </div>
@@ -739,7 +739,7 @@
                                target="_blank" rel="noopener"
                                class="w-full inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#67b0c4] hover:bg-[#4a93a8] text-[#0d0e0e] font-bold text-xs uppercase tracking-widest rounded-xl transition-all shadow-lg shadow-[#67b0c4]/25">
                                 <i class="fab fa-whatsapp text-base"></i>
-                                <span>Posventa OMODA &amp; JAECOO</span>
+                                <span>Contactános</span>
                                 <i class="fas fa-arrow-right text-[10px]"></i>
                             </a>
                             <span class="text-[11px] text-slate-500 block">

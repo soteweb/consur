@@ -20,6 +20,11 @@ class LocalizedMediaAssetsTest extends TestCase
         $landing->assertDontSee('images.unsplash.com');
         $landing->assertDontSee('consur.com.py/wp-content');
         $landing->assertSee('/images/omoda-jaecoo/blobs/hero-2-e7e441e3.webp');
+        $landing->assertSee('Servicio Posventa');
+        $landing->assertSee('Diagnóstico y evaluación de tu vehículo');
+        $landing->assertSee('Contactános');
+        $landing->assertDontSee('Servicio Técnico &amp; Posventa Oficial');
+        $landing->assertDontSee('Posventa OMODA &amp; JAECOO');
 
         foreach (array_keys((new OmodaJaecoo())->getModelsCatalog()) as $slug) {
             $response = $this->get('/omoda-jaecoo/' . $slug);
