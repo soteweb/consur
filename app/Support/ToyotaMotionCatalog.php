@@ -86,8 +86,8 @@ class ToyotaMotionCatalog
             'hilux-cabina-simple' => [
                 'lateral' => '/images/vehicles/perfil-90/hilux-cabina-simple.webp',
                 'wheels' => [
-                    ['cx' => 0.1974, 'cy' => 0.7009, 'rH' => 0.096],
-                    ['cx' => 0.7626, 'cy' => 0.7036, 'rH' => 0.096],
+                    ['cx' => 0.1902, 'cy' => 0.7136, 'rH' => 0.100],
+                    ['cx' => 0.7598, 'cy' => 0.7159, 'rH' => 0.100],
                 ],
                 'headlights' => [
                     ['x' => 0.090, 'y' => 0.455, 's' => 0.80],
