@@ -9,6 +9,7 @@ use App\Models\Slider;
 use App\Models\Testimonial;
 use App\Models\Vehicle;
 use App\Models\VehicleCategory;
+use App\Support\ToyotaMotionCatalog;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -113,6 +114,7 @@ class Home extends Component
 
         $podcasts = Podcast::where('is_active', true)->orderBy('sort_order', 'asc')->take(3)->get();
         $branches = Branch::where('is_active', true)->orderBy('sort_order', 'asc')->get();
+        $motionMap = ToyotaMotionCatalog::all();
 
         return view('livewire.frontend.home', compact(
             'sliders',
@@ -120,7 +122,8 @@ class Home extends Component
             'featured0km',
             'featuredUsados',
             'podcasts',
-            'branches'
+            'branches',
+            'motionMap'
         ));
     }
 }

@@ -192,11 +192,57 @@
                                 <div class="w-full sm:w-1/2 lg:w-1/3 flex-shrink-0 px-4 md:px-6 flex flex-col items-center group cursor-pointer">
                                     
                                     <!-- Contenedor del Vehículo Recortado (Transparente sobre la línea a 230x110) -->
-                                    <a href="{{ route('vehiculo.detalle', $veh->slug) }}" 
-                                       class="relative w-full h-[110px] flex items-end justify-center">
-                                        <img src="{{ $veh->primary_image_url }}" 
-                                             alt="{{ $veh->full_name }}" 
-                                             class="w-[230px] h-[110px] max-w-[230px] max-h-[110px] object-contain filter drop-shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1">
+                                    @php
+                                        $motion = $motionMap[$veh->slug] ?? null;
+                                    @endphp
+                                    <a href="{{ route('vehiculo.detalle', $veh->slug) }}"
+                                       wire:key="home-toyota-stage-{{ $selectedCategory }}-{{ $veh->id }}"
+                                       class="toyota-card-stage relative w-full h-[110px] overflow-x-clip flex items-end justify-center"
+                                       data-slug="{{ $veh->slug }}"
+                                       data-parked="{{ $veh->primary_image_url }}"
+                                       @if($motion)
+                                           data-has-motion="1"
+                                           x-data="{}"
+                                           x-init="window.initToyotaRollStage && window.initToyotaRollStage($el)"
+                                       @endif>
+                                        <div class="relative w-[230px] h-[110px] max-w-[230px] max-h-[110px] transition-transform duration-500 group-hover:scale-105 group-hover:-translate-y-1">
+                                            @if($motion)
+                                                {{-- Capa en reposo: perfil plano 90° (se oculta suavemente al apuntar con el mouse) --}}
+                                                <img src="{{ $motion['lateral'] }}"
+                                                     alt="{{ $veh->full_name }}"
+                                                     loading="lazy"
+                                                     class="toyota-lateral-img absolute inset-0 w-full h-full object-contain filter drop-shadow-sm transition-all duration-500 ease-out group-hover:opacity-0 group-hover:scale-95 group-focus-within:opacity-0 group-focus-within:scale-95">
+
+                                                {{-- Capa en hover: vista 3/4 oficial + ópticas LED encendidas --}}
+                                                <div class="toyota-hover-layer absolute inset-0 w-full h-full opacity-0 scale-95 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:scale-100">
+                                                    <img src="{{ $veh->primary_image_url }}"
+                                                         alt="{{ $veh->full_name }}"
+                                                         loading="lazy"
+                                                         class="w-full h-full object-contain filter drop-shadow-sm">
+
+                                                    @foreach($motion['headlights'] as $hl)
+                                                        <span class="toyota-card-led pointer-events-none absolute"
+                                                              style="left: {{ $hl['x'] * 100 }}%; top: {{ $hl['y'] * 100 }}%; --lamp-scale: {{ $hl['s'] ?? 1 }};">
+                                                            <span class="toyota-card-led-beam"></span>
+                                                            <span class="toyota-card-led-halo"></span>
+                                                            <span class="toyota-card-led-streak"></span>
+                                                            <span class="toyota-card-led-core"></span>
+                                                        </span>
+                                                    @endforeach
+
+                                                    <span class="toyota-card-floor-glow pointer-events-none absolute"></span>
+                                                </div>
+                                            @else
+                                                <img src="{{ $veh->primary_image_url }}"
+                                                     alt="{{ $veh->full_name }}"
+                                                     class="w-full h-full object-contain filter drop-shadow-sm">
+                                            @endif
+                                        </div>
+
+                                        @if($motion)
+                                            {{-- Canvas a ancho completo de la tarjeta para entrada rodando desde la derecha --}}
+                                            <canvas class="toyota-roll-canvas pointer-events-none absolute inset-x-0 bottom-0 w-full h-[110px] opacity-0"></canvas>
+                                        @endif
                                     </a>
 
                                     <!-- Nombre del Modelo en Mayúsculas Limpio -->
@@ -933,4 +979,5 @@
         </section>
     @endif
 
+    <x-frontend.toyota-motion-assets :motionMap="$motionMap" />
 </div>

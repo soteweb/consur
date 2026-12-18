@@ -22,4 +22,16 @@ class ToyotaLandingMotionTest extends TestCase
 
         $this->get('/toyotawebar')->assertStatus(404);
     }
+
+    public function test_home_toyota_showcase_loads_shared_rolling_motion_and_led_assets(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('toyota-motion-config', false);
+        $response->assertSee('initToyotaRollStage', false);
+        $response->assertSee('toyota-roll-canvas', false);
+        $response->assertSee('/images/vehicles/perfil-90/hilux.webp', false);
+        $response->assertSee('toyota-card-led', false);
+    }
 }
