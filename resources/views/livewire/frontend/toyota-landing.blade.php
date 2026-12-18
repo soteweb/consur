@@ -67,7 +67,7 @@
     <section id="catalogo" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             
-            <div class="text-center max-w-3xl mx-auto space-y-3" data-aos="fade-up">
+            <div class="text-center max-w-3xl mx-auto space-y-3" data-aos="fade-up" wire:ignore.self>
                 <span class="text-xs uppercase font-extrabold tracking-widest text-red-600">
                     Línea Oficial de Vehículos 0 Km
                 </span>
@@ -107,12 +107,11 @@
                 </div>
             </div>
 
-            <!-- Grilla de Modelos Toyota 0 Km con Tarjetas Premium -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Grilla de Modelos Toyota 0 Km con Tarjetas Premium (AOS solo en primera aparición; filtros no re-animan verticalmente) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up" wire:ignore.self>
                 @forelse($vehicles as $veh)
-                    <div class="bg-white dark:bg-slate-900/90 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5"
-                         data-aos="fade-up"
-                         data-aos-delay="{{ ($loop->index % 6) * 60 }}">
+                    <div wire:key="toyota-card-{{ $selectedCategory }}-{{ $veh->id }}"
+                         class="bg-white dark:bg-slate-900/90 rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden group hover:-translate-y-1.5">
                         
                         <!-- Encabezado de la Tarjeta y Badge -->
                         <div>
@@ -269,7 +268,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
             
             <!-- Título y Subtítulo con subrayado oficial de la imagen -->
-            <div class="text-center max-w-3xl mx-auto space-y-3" data-aos="fade-up">
+            <div class="text-center max-w-3xl mx-auto space-y-3" data-aos="fade-up" wire:ignore.self>
                 <h2 class="text-2xl sm:text-4xl md:text-5xl font-light text-slate-900 dark:text-white font-heading tracking-tight">
                     Principios <span class="font-bold text-red-600">Toyota</span>
                 </h2>
@@ -494,7 +493,7 @@
     <section id="sucursales" class="py-16 md:py-24 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
             
-            <div class="text-center max-w-3xl mx-auto space-y-3" data-aos="fade-up">
+            <div class="text-center max-w-3xl mx-auto space-y-3" data-aos="fade-up" wire:ignore.self>
                 <span class="text-xs uppercase font-extrabold tracking-widest text-red-600">
                     Cercanía y Confianza
                 </span>

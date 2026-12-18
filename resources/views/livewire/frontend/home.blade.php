@@ -50,7 +50,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 <!-- Título Centrado -->
-                <div class="text-center mb-8 md:mb-10" data-aos="fade-up">
+                <div class="text-center mb-8 md:mb-10" data-aos="fade-up" wire:ignore.self>
                     <h2 class="text-2xl sm:text-3xl md:text-4xl font-light text-neutral-900 dark:text-white tracking-normal font-heading">
                         {{ $sec0km->content['title'] ?? 'Descubrí tu próximo Toyota' }}
                     </h2>
@@ -65,7 +65,7 @@
                         'utilitarios' => 'Utilitarios',
                     ];
                 @endphp
-                <div class="mb-10 md:mb-16" data-aos="fade-up" data-aos-delay="100">
+                <div class="mb-10 md:mb-16" data-aos="fade-up" data-aos-delay="100" wire:ignore.self>
                     <!-- Versión Móvil: 2x2 Grid Táctil de Píldoras (Limpio, Sin scrollbars ni texto cortado) -->
                     <div class="grid grid-cols-2 gap-2 sm:hidden max-w-sm mx-auto px-2">
                         @foreach($toyotaTabs as $tabKey => $tabLabel)
@@ -94,10 +94,9 @@
                     </div>
                 </div>
 
-                <!-- Carrusel de Vehículos 0 Km -->
+                <!-- Carrusel de Vehículos 0 Km (AOS solo en primera aparición; pestañas mantienen el bloque fijo) -->
+                <div data-aos="fade-up" data-aos-delay="150" wire:ignore.self>
                 <div wire:key="carousel-0km-{{ $selectedCategory }}-{{ $featured0km->count() }}"
-                     data-aos="fade-up"
-                     data-aos-delay="150"
                      x-data="{
                         currentPage: 0,
                         itemsPerPage: 3,
@@ -285,6 +284,7 @@
                         </template>
                     </div>
 
+                </div>
                 </div>
 
             </div>
