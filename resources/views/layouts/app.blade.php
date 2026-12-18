@@ -416,35 +416,33 @@
                         </h3>
                     </div>
                     <span class="text-xs text-slate-500 font-normal hidden sm:inline-block">
-                        Garantía oficial, posventa autorizada y repuestos genuinos CONSUR S.A.
+                        Garantía oficial, posventa autorizada y repuestos genuinos CONSUR
                     </span>
                 </div>
 
-                <!-- Grilla de 7 Marcas Oficiales (Tarjetas sólidas, limpias y minimalistas con fondo blanco) -->
+                <!-- Grilla de 7 Marcas Oficiales (Solo logo destacado en imagen + descripción debajo, sin repetir nombre) -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
                     @foreach($featuredBrands as $b)
                         <a href="{{ $b->effective_url }}" 
+                           aria-label="{{ $b->name }}"
                            @click="brandsMenuOpen = false" 
-                           class="group bg-slate-50 hover:bg-white rounded-2xl p-4 border border-slate-200/90 hover:border-[#eb0a1e] hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center justify-center min-h-[160px]">
+                           class="group bg-slate-50 hover:bg-white rounded-2xl p-3.5 border border-slate-200/90 hover:border-[#eb0a1e] hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center justify-between min-h-[152px]">
                             
-                            <!-- Logo Centrado con Fondo Blanco Nítido -->
-                            <div class="w-full h-16 bg-white rounded-xl border border-slate-200/60 flex items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#eb0a1e]/30 shadow-xs">
+                            <!-- Logo Destacado con Fondo Blanco Nítido -->
+                            <div class="w-full h-20 bg-white rounded-xl border border-slate-200/60 flex items-center justify-center p-2.5 transition-transform duration-300 group-hover:scale-105 group-hover:border-[#eb0a1e]/30 shadow-xs">
                                 <img src="{{ $b->logo_src }}" 
                                      alt="{{ $b->name }}" 
-                                     class="max-h-11 max-w-[88%] object-contain filter group-hover:drop-shadow-xs">
+                                     class="max-h-14 max-w-[90%] object-contain filter group-hover:drop-shadow-xs">
                             </div>
 
-                            <!-- Textos -->
-                            <div class="w-full mt-2.5">
-                                <span class="block text-xs font-bold uppercase tracking-wide text-slate-900 group-hover:text-[#eb0a1e] transition-colors font-heading truncate">
-                                    {{ $b->name }}
-                                </span>
+                            <!-- Descripción -->
+                            <div class="w-full mt-2.5 flex-1 flex items-center justify-center">
                                 @if($b->slug === 'toyota')
-                                    <span class="inline-block mt-1 text-[9px] uppercase font-bold tracking-widest bg-red-100 text-[#eb0a1e] px-2 py-0.5 rounded-full">
+                                    <span class="inline-block text-[10px] uppercase font-bold tracking-widest bg-red-100 text-[#eb0a1e] px-2.5 py-0.5 rounded-full">
                                         Vitrina 0 KM
                                     </span>
                                 @elseif($b->tagline)
-                                    <span class="block mt-1 text-[10px] text-slate-500 font-medium line-clamp-1">
+                                    <span class="block text-[11px] leading-snug text-slate-600 group-hover:text-slate-900 font-medium line-clamp-2 transition-colors">
                                         {{ $b->tagline }}
                                     </span>
                                 @endif
@@ -457,9 +455,9 @@
                 <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
                     <div class="flex items-center gap-2">
                         <i class="fas fa-certificate text-[#eb0a1e] text-sm"></i>
-                        <span>Vehículos y productos con <strong>Garantía Oficial, Taller Móvil y Servicio Posventa CONSUR S.A.</strong></span>
+                        <span>Vehículos, repuestos y accesorios con <strong>garantía y respaldo CONSUR</strong></span>
                     </div>
-                    <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20Consur%20S.A.,%20quisiera%20recibir%20asesoramiento%20sobre%20sus%20marcas%20oficiales" 
+                    <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20CONSUR,%20quisiera%20recibir%20asesoramiento%20sobre%20sus%20marcas%20oficiales" 
                        target="_blank" 
                        class="text-slate-800 hover:text-[#eb0a1e] font-bold flex items-center gap-1.5 transition">
                         <i class="fab fa-whatsapp text-emerald-500 text-sm"></i>
