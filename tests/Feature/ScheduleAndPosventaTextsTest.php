@@ -46,6 +46,9 @@ class ScheduleAndPosventaTextsTest extends TestCase
         $this->assertStringContainsString('tu vehículo recibe atención precisa.', $posventa->content);
         $this->assertStringNotContainsString('Atención Inmediata &bull; 21 Puntos Clave', $posventa->content);
         $this->assertStringContainsString('CONSUR S.A.</strong> cuenta con el Servicio Técnico Oficial Toyota', $posventa->content);
+        $this->assertStringContainsString('En <strong class="text-slate-900 dark:text-white font-medium">CONSUR</strong> cuidamos tu vehículo', $posventa->content);
+        $this->assertStringNotContainsString('En <strong class="text-slate-900 dark:text-white font-medium">CONSUR S.A.</strong>', $posventa->content);
+        $this->assertStringNotContainsString('CONSUR S.A.', (string) Setting::get('footer_copyright', ''));
         $this->assertStringNotContainsString('Excelencia Operativa', $posventa->content);
         $this->assertStringNotContainsString('Instalaciones de Taller y Mantenimiento Oficial en CONSUR', $posventa->content);
         $this->assertStringNotContainsString('Soluciones a Tu Medida', $posventa->content);

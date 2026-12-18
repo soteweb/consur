@@ -68,7 +68,7 @@ class FooterManager extends Component
         $this->footer_col2_title = Setting::get('footer_col2_title', 'Explorá CONSUR');
         $this->footer_col3_title = Setting::get('footer_col3_title', 'NOSOTROS');
 
-        $this->footer_copyright = Setting::get('footer_copyright', '© {year} CONSUR S.A. Todos los derechos reservados. Concesionaria Oficial Toyota Paraguay.');
+        $this->footer_copyright = Setting::get('footer_copyright', '© {year} CONSUR. Todos los derechos reservados. Concesionaria Oficial Toyota Paraguay.');
     }
 
     public function saveSettings()

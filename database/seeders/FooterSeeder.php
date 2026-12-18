@@ -29,7 +29,7 @@ class FooterSeeder extends Seeder
         Setting::set('footer_whatsapp', '+595 985 804 106', 'footer');
         Setting::set('footer_email', 'contacto@consur.com.py', 'footer');
         Setting::set('footer_show_internal_link', '1', 'footer');
-        Setting::set('footer_copyright', '© {year} Consur S.A. Todos los derechos reservados. Concesionaria Oficial Toyota Paraguay.', 'footer');
+        Setting::set('footer_copyright', '© {year} CONSUR. Todos los derechos reservados. Concesionaria Oficial Toyota Paraguay.', 'footer');
         Setting::set('footer_credits', 'Powered by Soteweb', 'footer');
 
         // Menú Footer Columna 1

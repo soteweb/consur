@@ -319,7 +319,7 @@
             <div class="space-y-4 max-w-2xl">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Texto de Copyright</label>
-                    <input type="text" wire:model="footer_copyright" class="w-full text-xs rounded-xl border border-slate-200 py-2.5 px-3.5" placeholder="© {year} CONSUR S.A. Todos los derechos reservados.">
+                    <input type="text" wire:model="footer_copyright" class="w-full text-xs rounded-xl border border-slate-200 py-2.5 px-3.5" placeholder="© {year} CONSUR. Todos los derechos reservados.">
                     <p class="text-[11px] text-slate-400 mt-1">Usa <code class="font-mono text-[#eb0a1e]">{year}</code> para que el año se actualice automáticamente.</p>
                 </div>
 

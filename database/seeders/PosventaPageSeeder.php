@@ -102,7 +102,7 @@ class PosventaPageSeeder extends Seeder
                     </p>
 
                     <p class="text-slate-600 dark:text-neutral-300 text-sm sm:text-base leading-relaxed font-light">
-                        En <strong class="text-slate-900 dark:text-white font-medium">CONSUR S.A.</strong> cuidamos tu vehículo con los mismos estándares de fábrica con los que fue diseñado. Contamos con tecnología de diagnóstico computarizado oficial para todas nuestras marcas representadas, técnicos especializados con certificación internacional y un amplio stock de repuestos legítimos que garantizan tu seguridad y la vida útil de cada componente.
+                        En <strong class="text-slate-900 dark:text-white font-medium">CONSUR</strong> cuidamos tu vehículo con los mismos estándares de fábrica con los que fue diseñado. Contamos con tecnología de diagnóstico computarizado oficial para todas nuestras marcas representadas, técnicos especializados con certificación internacional y un amplio stock de repuestos legítimos que garantizan tu seguridad y la vida útil de cada componente.
                     </p>
 
                     <!-- 3 Pilares Arquitectónicos en Fila Minimalista -->

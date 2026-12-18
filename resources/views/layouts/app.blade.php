@@ -619,7 +619,7 @@
     <!-- Footer Corporativo CONSUR Dinámico -->
     @php
         $featuredBrands ??= \App\Models\Brand::getFeaturedForMenu();
-        $copyrightText = str_replace('{year}', date('Y'), \App\Models\Setting::get('footer_copyright', '© {year} CONSUR S.A. Todos los derechos reservados. Concesionaria Oficial Toyota Paraguay.'));
+        $copyrightText = str_replace('{year}', date('Y'), \App\Models\Setting::get('footer_copyright', '© {year} CONSUR. Todos los derechos reservados. Concesionaria Oficial Toyota Paraguay.'));
         $scheduleInfo = \App\Models\Setting::get('schedule_info', 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:30 | Sábados: 7:30 a 12:00');
         $turnosUrl = \App\Models\Setting::get('turnos_url', 'http://www.turnos365.com/turnos.aspx?con=131');
     @endphp
