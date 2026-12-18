@@ -12,64 +12,56 @@
     <style>
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-ExtraLight.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-ExtraLight.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-ExtraLight.otf') format('opentype');
             font-weight: 200;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Light.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Light.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Light.otf') format('opentype');
             font-weight: 300;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Normal.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Normal.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Normal.otf') format('opentype');
             font-weight: 350;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Regular.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Regular.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Regular.otf') format('opentype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Medium.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype');
             font-weight: 500;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Medium.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Bold.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Bold.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Bold.otf') format('opentype');
             font-weight: 700;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Heavy.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Heavy.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Heavy.otf') format('opentype');
             font-weight: 800;
             font-style: normal;
             font-display: swap;
@@ -307,7 +299,7 @@
         <!-- Background image -->
         <div class="absolute inset-0 z-0">
             <img src="/images/omoda-jaecoo/banner-hero.jpg"
-                 onerror="this.src='https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NzIsInB1ciI6ImJsb2JfaWQifX0=--f1af5d83f28c0e5ad5dd98ec58f74e5a63d4b365/hero-exterior.jpg'"
+                 onerror="this.src='/images/omoda-jaecoo/blobs/hero-1-7e64bc23.webp'"
                  alt="OMODA & JAECOO Paraguay – CONSUR S.A."
                  class="w-full h-full object-cover object-center opacity-45">
             <div class="absolute inset-0 bg-gradient-to-r from-[#0d0e0e] via-[#0d0e0e]/80 to-[#0d0e0e]/20"></div>
@@ -377,10 +369,10 @@
                 <div data-aos="fade-up" data-aos-delay="100">
                     <a href="{{ route('omoda-jaecoo.model', 'omoda-c5') }}" class="mdl-card group" aria-label="Ver OMODA C5">
                         <div class="mdl-card__grande" aria-hidden="true">
-                            <img src="https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MSwicHVyIjoiYmxvYl9pZCJ9fQ==--7104b590447f45d9466163ac04d0bd8c31763a11/hero-exterior.jpg" alt="" loading="lazy">
+                            <img src="/images/omoda-jaecoo/blobs/hero-2-e7e441e3.webp" alt="" loading="lazy">
                         </div>
                         <div class="mdl-card__img-wrap">
-                            <img src="https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MSwicHVyIjoiYmxvYl9pZCJ9fQ==--7104b590447f45d9466163ac04d0bd8c31763a11/hero-exterior.jpg" alt="OMODA C5" loading="lazy">
+                            <img src="/images/omoda-jaecoo/blobs/hero-2-e7e441e3.webp" alt="OMODA C5" loading="lazy">
                         </div>
                         <div class="mdl-card__texto">
                             <h3 class="oj-heading mdl-card__title text-2xl sm:text-3xl">OMODA C5</h3>
@@ -396,10 +388,10 @@
                 <div data-aos="fade-up" data-aos-delay="200">
                     <a href="{{ route('omoda-jaecoo.model', 'omoda-e5') }}" class="mdl-card group" aria-label="Ver OMODA E5">
                         <div class="mdl-card__grande" aria-hidden="true">
-                            <img src="https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjIsInB1ciI6ImJsb2JfaWQifX0=--aa84b1d6e48b13150e5ad7df9465daf3d15ad728/hero-exterior.jpg" alt="" loading="lazy">
+                            <img src="/images/omoda-jaecoo/blobs/hero-3-7fc2018f.webp" alt="" loading="lazy">
                         </div>
                         <div class="mdl-card__img-wrap">
-                            <img src="https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjIsInB1ciI6ImJsb2JfaWQifX0=--aa84b1d6e48b13150e5ad7df9465daf3d15ad728/hero-exterior.jpg" alt="OMODA E5" loading="lazy">
+                            <img src="/images/omoda-jaecoo/blobs/hero-3-7fc2018f.webp" alt="OMODA E5" loading="lazy">
                         </div>
                         <div class="mdl-card__texto">
                             <h3 class="oj-heading mdl-card__title text-2xl sm:text-3xl">OMODA E5</h3>
@@ -415,10 +407,10 @@
                 <div data-aos="fade-up" data-aos-delay="300">
                     <a href="{{ route('omoda-jaecoo.model', 'jaecoo-j5') }}" class="mdl-card group" aria-label="Ver JAECOO J5">
                         <div class="mdl-card__grande" aria-hidden="true">
-                            <img src="https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzgsInB1ciI6ImJsb2JfaWQifX0=--34bcf1c2024874d5baa8e9e8791e4780bce9b593/hero-exterior.jpg" alt="" loading="lazy">
+                            <img src="/images/omoda-jaecoo/blobs/hero-4-2509e458.webp" alt="" loading="lazy">
                         </div>
                         <div class="mdl-card__img-wrap">
-                            <img src="https://omodajaecoo.com.py/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MzgsInB1ciI6ImJsb2JfaWQifX0=--34bcf1c2024874d5baa8e9e8791e4780bce9b593/hero-exterior.jpg" alt="JAECOO J5" loading="lazy">
+                            <img src="/images/omoda-jaecoo/blobs/hero-4-2509e458.webp" alt="JAECOO J5" loading="lazy">
                         </div>
                         <div class="mdl-card__texto">
                             <h3 class="oj-heading mdl-card__title text-2xl sm:text-3xl">JAECOO J5</h3>

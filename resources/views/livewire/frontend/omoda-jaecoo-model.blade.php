@@ -19,64 +19,56 @@
     <style>
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-ExtraLight.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-ExtraLight.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-ExtraLight.otf') format('opentype');
             font-weight: 200;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Light.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Light.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Light.otf') format('opentype');
             font-weight: 300;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Normal.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Normal.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Normal.otf') format('opentype');
             font-weight: 350;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Regular.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Regular.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Regular.otf') format('opentype');
             font-weight: 400;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Medium.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype');
             font-weight: 500;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Medium.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Medium.otf') format('opentype');
             font-weight: 600;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Bold.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Bold.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Bold.otf') format('opentype');
             font-weight: 700;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Source Han Sans HK';
-            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Heavy.otf') format('opentype'),
-                 url('https://omodajaecoo.com.py/fonts/SourceHanSansHK-Heavy.otf') format('opentype');
+            src: url('/fonts/omoda-jaecoo/SourceHanSansHK-Heavy.otf') format('opentype');
             font-weight: 800;
             font-style: normal;
             font-display: swap;

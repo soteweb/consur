@@ -1,7 +1,7 @@
 <div>
     <!-- Page Title Banner -->
     <div class="bg-slate-900 text-white py-12 relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920')] bg-cover bg-center opacity-20"></div>
+        <div class="absolute inset-0 bg-[url('/images/backgrounds/bg-1492144534655-ae79c964c9d7.webp')] bg-cover bg-center opacity-20"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <nav class="text-xs text-slate-400 mb-3 font-medium uppercase tracking-wider" data-aos="fade-down">

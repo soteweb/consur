@@ -14,7 +14,7 @@ class PageSeeder extends Seeder
                 'title' => 'La Empresa – Consur S.A.',
                 'slug' => 'la-empresa',
                 'subtitle' => 'Concesionaria Oficial de Toyota en Paraguay con más de 25 años de trayectoria y liderazgo en el sur del país.',
-                'banner_image' => 'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&q=80&w=1600',
+                'banner_image' => '/images/backgrounds/bg-1563720223185-11003d516935.webp',
                 'content' => '<h2>Nuestra Historia</h2>
 <p>Consur S.A. nació con el firme compromiso de brindar a las familias y empresas del Paraguay el acceso a los vehículos más confiables, seguros y duraderos del mundo: <strong>Toyota</strong>.</p>
 <p>Desde nuestra Casa Central en Encarnación y sucursales estratégicas, combinamos una atención humana personalizada con los estándares internacionales más rigurosos de Toyota Motor Corporation.</p>
@@ -37,7 +37,7 @@ class PageSeeder extends Seeder
                 'title' => 'Garantía Oficial Toyota & Seguros',
                 'slug' => 'garantia-y-seguros',
                 'subtitle' => 'Tu inversión protegida con el respaldo absoluto de fábrica y alianzas con las principales aseguradoras.',
-                'banner_image' => 'https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&q=80&w=1600',
+                'banner_image' => '/images/backgrounds/bg-1617814076367-b759c7d7e738.webp',
                 'content' => '<h2>Garantía de Fábrica Toyota</h2>
 <p>Cada vehículo Toyota 0 Km adquirido en Consur S.A. cuenta con una cobertura integral de fábrica respaldada por una red global de servicio técnico especializado y repuestos 100% legítimos.</p>
 <h2>Garantía en Usados Certificados</h2>
@@ -53,7 +53,7 @@ class PageSeeder extends Seeder
                 'title' => 'Términos, Condiciones y Privacidad',
                 'slug' => 'terminos-y-condiciones',
                 'subtitle' => 'Transparencia y seguridad en el tratamiento de tus datos y cotizaciones en línea.',
-                'banner_image' => 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&q=80&w=1600',
+                'banner_image' => '/images/backgrounds/bg-1450133064473-71024230f91b.webp',
                 'content' => '<h2>Uso del Sitio Web</h2>
 <p>El acceso y navegación en el portal web de Consur S.A. implica la aceptación plena de las presentes condiciones generales de uso. Toda información comercial sobre modelos, precios y planes de financiación es referencial y está sujeta a confirmación con un asesor.</p>
 <h2>Tratamiento de Datos Personales</h2>

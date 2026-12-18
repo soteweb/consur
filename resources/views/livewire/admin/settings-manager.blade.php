@@ -64,13 +64,13 @@
                 <div class="space-y-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">URL Logo Principal (Modo Claro)</label>
-                        <input type="text" wire:model.live="site_logo_url" placeholder="https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png" 
+                        <input type="text" wire:model.live="site_logo_url" placeholder="/images/logoconsurweb.png" 
                                class="w-full text-xs rounded-xl border border-slate-200 py-2 focus:ring-2 focus:ring-[#416A8D]">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">URL Logo Fondo Oscuro (Modo Oscuro / Footer)</label>
-                        <input type="text" wire:model.live="site_logo_dark_url" placeholder="https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb-white.png" 
+                        <input type="text" wire:model.live="site_logo_dark_url" placeholder="/images/logoconsurweb-white.png" 
                                class="w-full text-xs rounded-xl border border-slate-200 py-2 focus:ring-2 focus:ring-[#416A8D]">
                     </div>
 

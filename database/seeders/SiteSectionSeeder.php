@@ -60,7 +60,7 @@ class SiteSectionSeeder extends Seeder
                     'button_text' => 'VER STOCK DE USADOS',
                     'button_url' => '/usados',
                     'facebook_url' => 'https://www.facebook.com/profile.php?id=100063630099625',
-                    'background_image' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920',
+                    'background_image' => '/images/backgrounds/bg-1492144534655-ae79c964c9d7.webp',
                 ]
             ],
             [
@@ -72,7 +72,7 @@ class SiteSectionSeeder extends Seeder
                     'badge' => 'Servicio de Posventa Exclusivo',
                     'title' => 'Taller Móvil Consur Toyota',
                     'desc' => 'Entendemos que tu tiempo y tu trabajo no se detienen. Por eso, nuestro equipo de técnicos certificados se traslada con vehículos equipados con herramientas de diagnóstico de última generación.',
-                    'main_image' => 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=1200',
+                    'main_image' => '/images/home/consurmovil.webp',
                     'highlight_badge_title' => '100% OFICIAL',
                     'highlight_badge_desc' => 'Mantenimiento con repuestos legítimos en la comodidad de tu hogar o establecimiento rural.',
                     'feature_1_icon' => 'fas fa-tools',

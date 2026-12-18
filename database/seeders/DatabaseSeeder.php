@@ -100,7 +100,7 @@ class DatabaseSeeder extends Seeder
             'button_url' => '/#destacados-0km',
             'button_secondary_text' => 'Cotizar Ahora',
             'button_secondary_url' => '#contacto',
-            'image_desktop' => 'https://consur.com.py/wp-content/uploads/2025/10/agya-slider.jpg',
+            'image_desktop' => '/images/sliders/agya-slider.webp',
             'content_position' => 'left',
             'sort_order' => 1,
             'is_active' => true,
@@ -112,7 +112,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Llevamos el servicio técnico oficial y repuestos genuinos directo donde tu producción no se detiene.',
             'button_text' => 'Solicitar Taller Móvil',
             'button_url' => '#taller-movil',
-            'image_desktop' => 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=1920',
+            'image_desktop' => '/images/home/consurmovil.webp',
             'content_position' => 'left',
             'sort_order' => 2,
             'is_active' => true,
@@ -124,7 +124,7 @@ class DatabaseSeeder extends Seeder
             'description' => 'Vehículos con chequeo riguroso de 150 puntos y financiación propia flexible.',
             'button_text' => 'Ver Stock de Usados',
             'button_url' => '/usados',
-            'image_desktop' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920',
+            'image_desktop' => '/images/backgrounds/bg-1492144534655-ae79c964c9d7.webp',
             'content_position' => 'left',
             'sort_order' => 3,
             'is_active' => true,
@@ -274,21 +274,21 @@ class DatabaseSeeder extends Seeder
         // 8. Fotos de Galería para los vehículos 0km
         $imagesData = [
             $v0km_1->id => [
-                'https://consur.com.py/wp-content/uploads/2025/10/agya-slider.jpg',
-                'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&q=80&w=1200',
+                '/images/sliders/agya-slider.webp',
+                '/images/backgrounds/bg-1549399542-7e3f8b79c341.webp',
+                '/images/backgrounds/bg-1552519507-da3b142c6e3d.webp',
             ],
             $v0km_2->id => [
-                'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&q=80&w=1200',
+                '/images/backgrounds/bg-1533473359331-0135ef1b58bf.webp',
+                '/images/backgrounds/bg-1594502184342-2e12f877aa73.webp',
             ],
             $v0km_3->id => [
-                'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1550346046-d2ebaa11ba47?auto=format&fit=crop&q=80&w=1200',
+                '/images/backgrounds/bg-1549399542-7e3f8b79c341.webp',
+                '/images/backgrounds/bg-1552519507-da3b142c6e3d.webp',
             ],
             $v0km_4->id => [
-                'https://images.unsplash.com/photo-1594502184342-2e12f877aa73?auto=format&fit=crop&q=80&w=1200',
-                'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1200',
+                '/images/backgrounds/bg-1594502184342-2e12f877aa73.webp',
+                '/images/backgrounds/bg-1533473359331-0135ef1b58bf.webp',
             ],
         ];
 
@@ -363,7 +363,7 @@ class DatabaseSeeder extends Seeder
             'guest_name' => 'Equipo Técnico Oficial Consur',
             'spotify_url' => 'https://open.spotify.com/show/2c7HzcDvLF5XXMPbOckJn2',
             'youtube_url' => 'https://youtube.com',
-            'cover_image' => 'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&q=80&w=600',
+            'cover_image' => '/images/backgrounds/bg-1590602847861-f357a9332bbc.webp',
             'duration' => '42 min',
             'published_date' => now()->subDays(10),
             'sort_order' => 1,

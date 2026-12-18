@@ -15,7 +15,7 @@ class MenuSeeder extends Seeder
         Setting::set('site_logo_text_prefix', 'CONSUR', 'branding', 'Prefijo de Texto del Logo');
         Setting::set('site_logo_text_suffix', '.', 'branding', 'Sufijo de Texto del Logo');
         Setting::set('site_logo_badge', 'TOYOTA', 'branding', 'Etiqueta del Logo');
-        Setting::set('site_logo_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png', 'branding', 'URL de Imagen del Logo');
+        Setting::set('site_logo_url', '/images/logoconsurweb.png', 'branding', 'URL de Imagen del Logo');
         Setting::set('site_favicon_url', '', 'branding', 'URL de Favicon');
 
         // Menú de Cabecera (Header)

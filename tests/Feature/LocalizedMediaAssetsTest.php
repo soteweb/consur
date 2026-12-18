@@ -1,0 +1,104 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Livewire\Frontend\OmodaJaecoo;
+use App\Models\Setting;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class LocalizedMediaAssetsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_omoda_jaecoo_pages_use_only_local_images_and_fonts(): void
+    {
+        $landing = $this->get('/omoda-jaecoo');
+        $landing->assertStatus(200);
+        $landing->assertDontSee('omodajaecoo.com.py');
+        $landing->assertDontSee('images.unsplash.com');
+        $landing->assertDontSee('consur.com.py/wp-content');
+        $landing->assertSee('/images/omoda-jaecoo/blobs/hero-2-e7e441e3.webp');
+
+        foreach (array_keys((new OmodaJaecoo())->getModelsCatalog()) as $slug) {
+            $response = $this->get('/omoda-jaecoo/' . $slug);
+            $response->assertStatus(200);
+            $response->assertDontSee('omodajaecoo.com.py');
+            $response->assertDontSee('images.unsplash.com');
+            $response->assertDontSee('consur.com.py/wp-content');
+        }
+    }
+
+    public function test_all_omoda_jaecoo_catalog_images_exist_locally(): void
+    {
+        $catalog = (new OmodaJaecoo())->getModelsCatalog();
+        $checked = 0;
+
+        $checkValue = function (mixed $value) use (&$checkValue, &$checked): void {
+            if (is_array($value)) {
+                foreach ($value as $item) {
+                    $checkValue($item);
+                }
+
+                return;
+            }
+
+            if (! is_string($value)) {
+                return;
+            }
+
+            $this->assertStringNotContainsString('omodajaecoo.com.py', $value);
+
+            if (str_starts_with($value, '/images/omoda-jaecoo/')) {
+                $path = (string) parse_url($value, PHP_URL_PATH);
+                $this->assertFileExists(public_path(ltrim($path, '/')));
+                $checked++;
+            }
+        };
+
+        $checkValue($catalog);
+        $this->assertGreaterThanOrEqual(60, $checked);
+    }
+
+    public function test_usados_catalog_has_no_unsplash_dependency(): void
+    {
+        $response = $this->get('/usados');
+        $response->assertStatus(200);
+        $response->assertDontSee('images.unsplash.com');
+        $response->assertSee('/images/backgrounds/bg-1492144534655-ae79c964c9d7.webp');
+    }
+
+    public function test_localization_migration_replaces_legacy_external_urls_in_database(): void
+    {
+        Setting::set('logo_image_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png', 'branding');
+        Setting::set('sec_posventa_image', 'https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&q=80&w=1200', 'home');
+
+        DB::table('site_sections')->updateOrInsert(
+            ['key' => 'usados_banner_test_localization'],
+            [
+                'name' => 'Test Localization',
+                'sort_order' => 99,
+                'is_visible' => true,
+                'content' => json_encode([
+                    'background_image' => 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920',
+                ], JSON_THROW_ON_ERROR),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
+
+        $migration = require database_path('migrations/2026_12_18_105625_localize_external_images_and_consur_wp_assets.php');
+        $migration->up();
+
+        $this->assertSame('/images/logoconsurweb.png', Setting::get('logo_image_url'));
+        $this->assertSame('/images/home/consurmovil.webp', Setting::get('sec_posventa_image'));
+
+        $sectionContent = DB::table('site_sections')
+            ->where('key', 'usados_banner_test_localization')
+            ->value('content');
+
+        $decoded = json_decode((string) $sectionContent, true, 512, JSON_THROW_ON_ERROR);
+        $this->assertSame('/images/backgrounds/bg-1492144534655-ae79c964c9d7.webp', $decoded['background_image']);
+    }
+}

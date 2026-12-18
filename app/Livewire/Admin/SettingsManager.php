@@ -36,8 +36,8 @@ class SettingsManager extends Component
     public function mount()
     {
         $this->site_logo_type = Setting::get('site_logo_type', 'text');
-        $this->site_logo_url = Setting::get('site_logo_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png');
-        $this->site_logo_dark_url = Setting::get('site_logo_dark_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb-white.png');
+        $this->site_logo_url = Setting::get('site_logo_url', '/images/logoconsurweb.png');
+        $this->site_logo_dark_url = Setting::get('site_logo_dark_url', '/images/logoconsurweb-white.png');
         $this->site_logo_text_prefix = Setting::get('site_logo_text_prefix', 'CONSUR');
         $this->site_logo_text_suffix = Setting::get('site_logo_text_suffix', '.');
         $this->site_logo_badge = Setting::get('site_logo_badge', 'TOYOTA');

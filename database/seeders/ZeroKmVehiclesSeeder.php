@@ -2102,7 +2102,7 @@ window.toyotaGallery_agya = function() {
                 </div>
 
                 <div class="pt-2">
-                    <a href="https://consur.com.py/wp-content/uploads/2025/10/Agya_brochure.pdf" target="_blank"
+                    <a href="/catalogos/toyota/Agya_brochure.pdf" target="_blank"
                        class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#b31f26] hover:bg-red-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-md">
                         <i class="fas fa-file-pdf"></i>
                         <span>Descargar Brochure</span>
@@ -2134,7 +2134,7 @@ HTML;
             'airbags' => 2,
             'tagline' => 'Moderno, urbano y eficiente: todo lo que soñás para tu primer 0 Km',
             'description' => 'Diseño moderno y dinámico que combina funcionalidad, pantalla táctil de infoentretenimiento y máxima eficiencia de combustible.',
-            'brochure_url' => 'https://consur.com.py/wp-content/uploads/2025/10/Agya_brochure.pdf',
+            'brochure_url' => '/catalogos/toyota/Agya_brochure.pdf',
             'is_featured' => true,
             'status' => 'disponible',
             'sort_order' => 5,
@@ -2606,7 +2606,7 @@ window.toyotaGallery_rav4 = function() {
                 </ul>
 
                 <div class="pt-2">
-                    <a href="https://consur.com.py/wp-content/uploads/2026/07/Rav4-2026-CONSUR2026.pdf" target="_blank"
+                    <a href="/catalogos/toyota/Rav4-2026-CONSUR2026.pdf" target="_blank"
                        class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#b31f26] hover:bg-red-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-md">
                         <i class="fas fa-file-pdf"></i>
                         <span>Descargar Brochure</span>
@@ -2642,7 +2642,7 @@ HTML;
             'is_hybrid' => true,
             'tagline' => 'La SUV que te impulsa a descubrir más',
             'description' => 'La nueva Toyota RAV4 combina diseño sofisticado, pantalla multimedia de 12,9", Toyota Safety Sense y un motor 2.5L de 236 HP.',
-            'brochure_url' => 'https://consur.com.py/wp-content/uploads/2026/07/Rav4-2026-CONSUR2026.pdf',
+            'brochure_url' => '/catalogos/toyota/Rav4-2026-CONSUR2026.pdf',
             'video_url' => 'https://www.youtube.com/watch?v=E2t_HL0UgGQ',
             'is_featured' => true,
             'status' => 'disponible',
