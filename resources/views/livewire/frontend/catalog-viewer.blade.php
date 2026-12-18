@@ -1,29 +1,23 @@
-<div class="w-full bg-slate-950 text-white min-h-screen select-none">
+<div class="w-full bg-[#f5f5f4] dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 min-h-screen select-none transition-colors">
 
-    <!-- 1. ENCABEZADO EDITORIAL COMPACTO DEL CATÁLOGO -->
-    <section class="relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-neutral-900 via-slate-950 to-slate-950 py-6 md:py-8">
-        <!-- Brillo ambiental decorativo -->
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[220px] bg-[#eb0a1e]/15 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 1. ENCABEZADO EDITORIAL MINIMALISTA -->
+    <section class="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 py-6 md:py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <div data-aos="fade-right">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eb0a1e]/15 border border-[#eb0a1e]/30 mb-2">
-                        <span class="w-2 h-2 rounded-full bg-[#eb0a1e] animate-pulse"></span>
-                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-red-400">
-                            {{ $edition }} &bull; Revista Interactiva 3D
-                        </span>
-                    </div>
-                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-normal font-heading leading-tight uppercase">
+                <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-neutral-500 dark:text-neutral-400 mb-1.5">
+                        {{ $edition }} &bull; Revista Interactiva
+                    </p>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-light text-neutral-900 dark:text-white tracking-tight font-heading leading-tight uppercase">
                         Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR</span>
                     </h1>
                 </div>
 
                 <!-- Botones de Acción Directa -->
-                <div class="flex flex-wrap items-center gap-2.5" data-aos="fade-left">
+                <div class="flex flex-wrap items-center gap-2.5">
                     <a href="{{ $pdfUrl }}"
                        download
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#eb0a1e] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-red-600/25 transition-all">
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#eb0a1e] hover:bg-[#c80819] text-white text-xs font-bold uppercase tracking-wider transition-colors">
                         <i class="fas fa-file-arrow-down text-sm"></i>
                         <span>Descargar PDF</span>
                     </a>
@@ -31,44 +25,41 @@
                     <a href="{{ $pdfUrl }}"
                        target="_blank"
                        rel="noopener"
-                       class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 text-xs font-semibold uppercase tracking-wider transition-all">
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white hover:bg-neutral-100 text-neutral-800 border border-neutral-300 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-100 dark:border-neutral-700 text-xs font-semibold uppercase tracking-wider transition-colors">
                         <i class="fas fa-arrow-up-right-from-square text-xs"></i>
                         <span>Abrir PDF</span>
                     </a>
 
-                    <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20Consur%20S.A.,%20estoy%20viendo%20el%20Cat%C3%A1logo%20Digital%20y%20quisiera%20consultar%20sobre%20un%20modelo."
+                    <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20Consur,%20estoy%20viendo%20el%20Cat%C3%A1logo%20Digital%20y%20quisiera%20consultar%20sobre%20un%20modelo."
                        target="_blank"
                        rel="noopener"
-                       class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 text-xs font-bold uppercase tracking-wider transition-all">
-                        <i class="fab fa-whatsapp text-sm"></i>
-                        <span>Consultar Modelo</span>
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-900 text-xs font-bold uppercase tracking-wider transition-colors">
+                        <i class="fab fa-whatsapp text-emerald-400 dark:text-emerald-600 text-sm"></i>
+                        <span>Contactános</span>
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. ESCENARIO INTERACTIVO DE LA REVISTA 3D (TAMAÑO COMPLETO) -->
-    <section class="relative py-4 md:py-6 px-2 sm:px-4 lg:px-6" id="catalog-stage-wrapper" wire:ignore>
+    <!-- 2. ESCENARIO EDITORIAL DE LA REVISTA (MESA DE ESTUDIO) -->
+    <section class="relative py-6 md:py-10 px-3 sm:px-6 lg:px-8" id="catalog-stage-wrapper" wire:ignore>
         <div class="max-w-[1440px] mx-auto">
 
             <!-- Contenedor Principal del Visor (Soporta Fullscreen Nativo) -->
             <div id="magazine-fullscreen-container"
-                 class="relative rounded-3xl bg-gradient-to-b from-[#151821] via-[#0f1117] to-[#090a0f] border border-white/10 shadow-[0_30px_90px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col justify-between">
-
-                <!-- Textura radial de iluminación detrás de la revista -->
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(235,10,30,0.10)_0%,rgba(15,23,42,0)_70%)] pointer-events-none"></div>
+                 class="relative rounded-xl bg-[#eaeae8] dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 shadow-sm overflow-hidden flex flex-col justify-between">
 
                 <!-- BARRA SUPERIOR DE CONTROLES DEL VISOR -->
-                <div class="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-black/70 backdrop-blur-md border-b border-white/10">
+                <div class="relative z-20 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
                     <!-- Indicador de Página y Título -->
                     <div class="flex items-center gap-3">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 text-xs font-mono font-bold text-white">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-xs font-mono font-semibold text-neutral-800 dark:text-neutral-100 border border-neutral-200/80 dark:border-neutral-700">
                             <i class="fas fa-book-open text-[#eb0a1e]"></i>
                             <span id="mag-page-indicator">Cargando...</span>
                         </span>
-                        <span class="hidden md:inline-block text-xs text-slate-400 font-medium">
-                            Arrastrá las esquinas o usá las flechas para hojear la revista a pantalla completa
+                        <span class="hidden md:inline-block text-xs text-neutral-500 dark:text-neutral-400">
+                            Arrastrá las esquinas o usá las flechas para hojear la revista
                         </span>
                     </div>
 
@@ -76,49 +67,49 @@
                     <div class="flex items-center gap-1.5 sm:gap-2">
                         <!-- Botón Modo Revista 3D -->
                         <button type="button" id="btn-mode-flipbook"
-                                class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 bg-[#eb0a1e] text-white shadow-sm"
-                                title="Vista Revista 3D">
+                                class="px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 bg-[#eb0a1e] text-white cursor-pointer"
+                                title="Vista Revista">
                             <i class="fas fa-book-open"></i>
-                            <span class="hidden sm:inline">Revista 3D</span>
+                            <span class="hidden sm:inline">Revista</span>
                         </button>
 
                         <!-- Botón Modo Cuadrícula -->
                         <button type="button" id="btn-mode-grid"
-                                class="px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 bg-white/5 hover:bg-white/10 text-slate-300"
+                                class="px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 cursor-pointer"
                                 title="Ver todas las páginas en cuadrícula">
                             <i class="fas fa-grip"></i>
                             <span class="hidden sm:inline">Páginas</span>
                         </button>
 
-                        <span class="h-5 w-px bg-white/10 mx-1"></span>
+                        <span class="h-5 w-px bg-neutral-200 dark:bg-neutral-700 mx-1"></span>
 
                         <!-- Zoom Out -->
                         <button type="button" id="btn-zoom-out"
-                                class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition"
+                                class="w-8 h-8 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                                 title="Alejar">
                             <i class="fas fa-magnifying-glass-minus text-xs"></i>
                         </button>
 
                         <!-- Zoom Nivel -->
-                        <span id="mag-zoom-label" class="text-[11px] font-mono text-slate-300 min-w-[42px] text-center">100%</span>
+                        <span id="mag-zoom-label" class="text-[11px] font-mono text-neutral-600 dark:text-neutral-300 min-w-[42px] text-center">100%</span>
 
                         <!-- Zoom In -->
                         <button type="button" id="btn-zoom-in"
-                                class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition"
+                                class="w-8 h-8 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                                 title="Acercar">
                             <i class="fas fa-magnifying-glass-plus text-xs"></i>
                         </button>
 
                         <!-- Miniaturas -->
                         <button type="button" id="btn-toggle-thumbs"
-                                class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center transition"
+                                class="w-8 h-8 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 flex items-center justify-center transition-colors cursor-pointer"
                                 title="Mostrar/Ocultar Miniaturas">
                             <i class="fas fa-images text-xs"></i>
                         </button>
 
                         <!-- Pantalla Completa -->
                         <button type="button" id="btn-fullscreen"
-                                class="w-8 h-8 rounded-lg bg-white/5 hover:bg-[#eb0a1e] text-slate-300 hover:text-white flex items-center justify-center transition"
+                                class="w-8 h-8 rounded-md bg-neutral-100 hover:bg-neutral-900 text-neutral-700 hover:text-white dark:bg-neutral-800 dark:hover:bg-white dark:text-neutral-300 dark:hover:text-neutral-900 flex items-center justify-center transition-colors cursor-pointer"
                                 title="Pantalla Completa">
                             <i class="fas fa-expand text-xs" id="icon-fullscreen"></i>
                         </button>
@@ -127,63 +118,63 @@
 
                 <!-- ESTADO DE CARGA CON PROGRESO -->
                 <div id="mag-loader" class="relative z-20 flex-1 flex flex-col items-center justify-center py-28 px-6 text-center">
-                    <div class="w-16 h-16 rounded-2xl bg-[#eb0a1e]/15 border border-[#eb0a1e]/40 flex items-center justify-center mb-5 shadow-lg shadow-red-600/20">
-                        <i class="fas fa-circle-notch fa-spin text-2xl text-[#eb0a1e]"></i>
+                    <div class="w-12 h-12 rounded-full bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center mb-4 shadow-xs">
+                        <i class="fas fa-circle-notch fa-spin text-lg text-[#eb0a1e]"></i>
                     </div>
-                    <h3 class="text-lg font-bold text-white font-heading uppercase tracking-wider">
-                        Preparando Revista Digital 3D...
+                    <h3 class="text-base font-semibold text-neutral-900 dark:text-white font-heading uppercase tracking-wider">
+                        Preparando Catálogo Digital...
                     </h3>
-                    <p id="mag-loader-status" class="text-xs text-slate-400 mt-1.5 font-mono">
-                        Procesando pliegos en alta definición
+                    <p id="mag-loader-status" class="text-xs text-neutral-500 dark:text-neutral-400 mt-1.5 font-mono">
+                        Procesando páginas en alta definición
                     </p>
-                    <div class="w-56 h-1.5 bg-white/10 rounded-full overflow-hidden mt-4">
+                    <div class="w-56 h-1 bg-neutral-300 dark:bg-neutral-700 rounded-full overflow-hidden mt-4">
                         <div id="mag-loader-bar" class="h-full bg-[#eb0a1e] transition-all duration-300" style="width: 12%"></div>
                     </div>
                 </div>
 
-                <!-- ÁREA CENTRAL: REVISTA 3D INTERACTIVA OCUPANDO TODO EL ESCENARIO -->
-                <div id="mag-flipbook-stage" class="relative z-10 flex-1 hidden items-center justify-center py-3 sm:py-5 px-2 sm:px-14 overflow-hidden min-h-[520px] sm:min-h-[680px] lg:min-h-[780px]">
+                <!-- ÁREA CENTRAL: REVISTA INTERACTIVA SOBRE MESA DE ESTUDIO -->
+                <div id="mag-flipbook-stage" class="relative z-10 flex-1 hidden items-center justify-center py-6 sm:py-8 px-2 sm:px-14 overflow-hidden min-h-[520px] sm:min-h-[680px] lg:min-h-[780px]">
                     <!-- Botón Anterior Lateral -->
                     <button type="button" id="btn-prev-page"
-                            class="hidden sm:flex absolute left-3 lg:left-5 z-30 w-12 h-12 rounded-full bg-black/75 hover:bg-[#eb0a1e] text-white border border-white/15 items-center justify-center shadow-2xl transition-all duration-200 hover:scale-110 focus:outline-hidden cursor-pointer"
+                            class="hidden sm:flex absolute left-4 lg:left-6 z-30 w-11 h-11 rounded-full bg-white hover:bg-neutral-900 text-neutral-800 hover:text-white dark:bg-neutral-800 dark:hover:bg-white dark:text-neutral-100 dark:hover:text-neutral-900 border border-neutral-200 dark:border-neutral-700 items-center justify-center shadow-md transition-all duration-200 focus:outline-hidden cursor-pointer"
                             title="Página Anterior">
-                        <i class="fas fa-chevron-left text-base"></i>
+                        <i class="fas fa-chevron-left text-sm"></i>
                     </button>
 
-                    <!-- Contenedor Escalable del Libro 3D -->
+                    <!-- Contenedor Escalable del Libro -->
                     <div id="mag-zoom-wrapper" class="w-full h-full flex items-center justify-center transition-transform duration-200 origin-center">
-                        <div id="flipbook-canvas-root" class="shadow-[0_30px_80px_rgba(0,0,0,0.95)]"></div>
+                        <div id="flipbook-canvas-root"></div>
                     </div>
 
                     <!-- Botón Siguiente Lateral -->
                     <button type="button" id="btn-next-page"
-                            class="hidden sm:flex absolute right-3 lg:right-5 z-30 w-12 h-12 rounded-full bg-black/75 hover:bg-[#eb0a1e] text-white border border-white/15 items-center justify-center shadow-2xl transition-all duration-200 hover:scale-110 focus:outline-hidden cursor-pointer"
+                            class="hidden sm:flex absolute right-4 lg:right-6 z-30 w-11 h-11 rounded-full bg-white hover:bg-neutral-900 text-neutral-800 hover:text-white dark:bg-neutral-800 dark:hover:bg-white dark:text-neutral-100 dark:hover:text-neutral-900 border border-neutral-200 dark:border-neutral-700 items-center justify-center shadow-md transition-all duration-200 focus:outline-hidden cursor-pointer"
                             title="Página Siguiente">
-                        <i class="fas fa-chevron-right text-base"></i>
+                        <i class="fas fa-chevron-right text-sm"></i>
                     </button>
 
                     <!-- Banner de Fin de Catálogo (Aparece dinámicamente al llegar a la última página/pliego) -->
-                    <div id="mag-end-banner" class="hidden absolute bottom-4 sm:bottom-6 z-30 inset-x-4 max-w-xl mx-auto bg-neutral-900/95 backdrop-blur-md border border-[#eb0a1e]/40 rounded-2xl p-3 sm:p-4 shadow-2xl text-center transition-all duration-300">
+                    <div id="mag-end-banner" class="hidden absolute bottom-4 sm:bottom-6 z-30 inset-x-4 max-w-xl mx-auto bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border border-neutral-200 dark:border-neutral-700 rounded-xl p-3.5 sm:p-4 shadow-lg text-center transition-all duration-300">
                         <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
-                            <div class="flex items-center gap-2.5 text-left">
-                                <span class="w-8 h-8 rounded-xl bg-[#eb0a1e]/20 border border-[#eb0a1e]/40 flex items-center justify-center text-[#eb0a1e] shrink-0">
-                                    <i class="fas fa-check-double text-xs"></i>
+                            <div class="flex items-center gap-3 text-left">
+                                <span class="w-8 h-8 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-[#eb0a1e] shrink-0">
+                                    <i class="fas fa-check text-xs"></i>
                                 </span>
                                 <div>
-                                    <p class="text-xs font-bold text-white uppercase tracking-wider">Has llegado al final del catálogo</p>
-                                    <p class="text-[11px] text-slate-400">¿Deseas consultar por algún modelo o plan de financiación?</p>
+                                    <p class="text-xs font-bold text-neutral-900 dark:text-white uppercase tracking-wider">Fin del catálogo</p>
+                                    <p class="text-[11px] text-neutral-500 dark:text-neutral-400">¿Querés consultar por algún modelo o plan?</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
-                                <button type="button" id="btn-end-restart" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer" title="Volver a la portada">
+                                <button type="button" id="btn-end-restart" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-800 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-100 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer" title="Volver a la portada">
                                     <i class="fas fa-rotate-left text-[10px]"></i>
                                     <span>Portada</span>
                                 </button>
-                                <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20Consur%20S.A.,%20acabo%20de%20ver%20el%20Cat%C3%A1logo%20Digital%20completo%20y%20quiero%20recibir%20asesoramiento."
+                                <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20Consur,%20acabo%20de%20ver%20el%20Cat%C3%A1logo%20Digital%20completo%20y%20quiero%20recibir%20asesoramiento."
                                    target="_blank" rel="noopener"
-                                   class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/30">
-                                    <i class="fab fa-whatsapp text-xs"></i>
-                                    <span>Asesor</span>
+                                   class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-md bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:hover:bg-neutral-200 dark:text-neutral-900 text-xs font-bold uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5">
+                                    <i class="fab fa-whatsapp text-emerald-400 dark:text-emerald-600 text-xs"></i>
+                                    <span>Contactános</span>
                                 </a>
                             </div>
                         </div>
@@ -194,39 +185,39 @@
                 <div id="mag-grid-stage" class="relative z-10 flex-1 hidden p-6 sm:p-10 overflow-y-auto max-h-[780px]">
                     <div class="mb-6 flex items-center justify-between">
                         <div>
-                            <h3 class="text-lg font-bold text-white font-heading uppercase">Vista Rápida de Páginas</h3>
-                            <p class="text-xs text-slate-400">Hacé clic en cualquier página para abrirla directamente en la revista interactiva 3D.</p>
+                            <h3 class="text-base font-bold text-neutral-900 dark:text-white font-heading uppercase tracking-wider">Vista Rápida de Páginas</h3>
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Hacé clic en cualquier página para abrirla en el lector.</p>
                         </div>
                     </div>
-                    <div id="mag-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div>
+                    <div id="mag-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5"></div>
                 </div>
 
                 <!-- CAJÓN DESPLEGABLE DE MINIATURAS (THUMBNAIL STRIP) -->
-                <div id="mag-thumbs-drawer" class="relative z-20 hidden bg-black/90 backdrop-blur-md border-t border-white/10 px-4 py-3">
+                <div id="mag-thumbs-drawer" class="relative z-20 hidden bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 px-4 py-3">
                     <div id="mag-thumbs-strip" class="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar"></div>
                 </div>
 
                 <!-- BARRA INFERIOR DE NAVEGACIÓN Y DESLIZADOR -->
-                <div class="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-3 bg-black/70 backdrop-blur-md border-t border-white/10">
+                <div class="relative z-20 flex flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 py-3 bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800">
                     <!-- Controles rápidos móvil/escritorio -->
                     <div class="flex items-center gap-2">
                         <button type="button" id="btn-first-page"
-                                class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white text-xs transition cursor-pointer"
+                                class="px-2.5 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 text-xs transition-colors cursor-pointer"
                                 title="Primera Página">
                             <i class="fas fa-angles-left"></i>
                         </button>
                         <button type="button" id="btn-bottom-prev"
-                                class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 cursor-pointer">
+                                class="px-3.5 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-900 text-neutral-800 hover:text-white dark:bg-neutral-800 dark:hover:bg-white dark:text-neutral-100 dark:hover:text-neutral-900 text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer">
                             <i class="fas fa-chevron-left text-[10px]"></i>
                             <span>Anterior</span>
                         </button>
                         <button type="button" id="btn-bottom-next"
-                                class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 cursor-pointer">
+                                class="px-3.5 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-900 text-neutral-800 hover:text-white dark:bg-neutral-800 dark:hover:bg-white dark:text-neutral-100 dark:hover:text-neutral-900 text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer">
                             <span>Siguiente</span>
                             <i class="fas fa-chevron-right text-[10px]"></i>
                         </button>
                         <button type="button" id="btn-last-page"
-                                class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white text-xs transition cursor-pointer"
+                                class="px-2.5 py-1.5 rounded-md bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 text-xs transition-colors cursor-pointer"
                                 title="Última Página">
                             <i class="fas fa-angles-right"></i>
                         </button>
@@ -234,9 +225,9 @@
 
                     <!-- Slider de progreso de lectura -->
                     <div class="flex items-center gap-3 w-full sm:max-w-xs">
-                        <span class="text-[11px] font-mono text-slate-400">Pág.</span>
+                        <span class="text-[11px] font-mono text-neutral-500 dark:text-neutral-400">Pág.</span>
                         <input type="range" id="mag-page-slider" min="1" max="1" value="1"
-                               class="w-full accent-[#eb0a1e] h-1.5 bg-white/15 rounded-lg cursor-pointer">
+                               class="w-full accent-[#eb0a1e] h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg cursor-pointer">
                     </div>
                 </div>
 
@@ -244,29 +235,29 @@
         </div>
     </section>
 
-    <!-- ESTILOS DEL LIBRO 3D -->
+    <!-- ESTILOS EDITORIALES DEL LIBRO -->
     <style>
         .stf__parent {
             margin: 0 auto !important;
         }
         #flipbook-canvas-root {
-            border-radius: 4px;
-            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.16), 0 4px 14px rgba(0, 0, 0, 0.08);
             background-color: #ffffff;
         }
         .mag-page {
             background-color: #ffffff;
             overflow: hidden;
-            box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.08);
-            outline: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.05);
+            outline: 1px solid rgba(0, 0, 0, 0.07);
         }
         .mag-page.--left {
-            border-right: 1px solid rgba(0, 0, 0, 0.14);
-            background-image: linear-gradient(to right, rgba(0,0,0,0) 90%, rgba(0,0,0,0.22) 100%);
+            border-right: 1px solid rgba(0, 0, 0, 0.10);
+            background-image: linear-gradient(to right, rgba(0,0,0,0) 92%, rgba(0,0,0,0.14) 100%);
         }
         .mag-page.--right {
-            border-left: 1px solid rgba(0, 0, 0, 0.14);
-            background-image: linear-gradient(to left, rgba(0,0,0,0) 90%, rgba(0,0,0,0.22) 100%);
+            border-left: 1px solid rgba(0, 0, 0, 0.10);
+            background-image: linear-gradient(to left, rgba(0,0,0,0) 92%, rgba(0,0,0,0.14) 100%);
         }
         .mag-page img {
             width: 100%;
@@ -281,7 +272,10 @@
             border: none;
             width: 100vw;
             height: 100vh;
-            background: #090a0f;
+            background: #eaeae8;
+        }
+        .dark #magazine-fullscreen-container:fullscreen {
+            background: #171717;
         }
         #magazine-fullscreen-container:fullscreen #mag-flipbook-stage {
             min-height: calc(100vh - 115px);
@@ -403,10 +397,10 @@
                         const thumbBtn = document.createElement('button');
                         thumbBtn.type = 'button';
                         thumbBtn.dataset.pageIndex = idx;
-                        thumbBtn.className = 'mag-thumb-item group relative shrink-0 w-16 sm:w-20 rounded-lg overflow-hidden border-2 border-white/15 hover:border-[#eb0a1e] transition-all focus:outline-hidden cursor-pointer';
+                        thumbBtn.className = 'mag-thumb-item group relative shrink-0 w-16 sm:w-20 rounded-md overflow-hidden border-2 border-neutral-200 dark:border-neutral-700 hover:border-[#eb0a1e] transition-all focus:outline-hidden cursor-pointer bg-white';
                         thumbBtn.innerHTML = `
                             <img src="${dataUrl}" alt="Pág ${pageNum}" class="w-full h-auto object-cover">
-                            <span class="absolute bottom-0 inset-x-0 bg-black/75 text-[10px] font-mono text-white py-0.5 text-center">${pageNum}</span>
+                            <span class="absolute bottom-0 inset-x-0 bg-neutral-900/80 text-[10px] font-mono text-white py-0.5 text-center">${pageNum}</span>
                         `;
                         thumbBtn.addEventListener('click', () => {
                             if (pageFlip) pageFlip.flip(idx);
@@ -415,13 +409,13 @@
 
                         // Tarjeta de Vista Cuadrícula
                         const gridCard = document.createElement('div');
-                        gridCard.className = 'group relative rounded-2xl overflow-hidden bg-neutral-900 border border-white/10 hover:border-[#eb0a1e] cursor-pointer shadow-lg transition-all hover:-translate-y-1';
+                        gridCard.className = 'group relative rounded-lg overflow-hidden bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 hover:border-neutral-900 dark:hover:border-white cursor-pointer shadow-xs transition-all hover:-translate-y-0.5';
                         gridCard.innerHTML = `
                             <div class="bg-white overflow-hidden">
-                                <img src="${dataUrl}" alt="Página ${pageNum}" class="w-full h-auto object-contain group-hover:scale-105 transition-transform duration-500">
+                                <img src="${dataUrl}" alt="Página ${pageNum}" class="w-full h-auto object-contain group-hover:scale-[1.03] transition-transform duration-300">
                             </div>
-                            <div class="p-3 bg-neutral-900/95 flex items-center justify-between">
-                                <span class="text-xs font-bold text-white font-heading uppercase">Página ${pageNum}</span>
+                            <div class="px-3 py-2.5 bg-white dark:bg-neutral-900 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                                <span class="text-xs font-semibold text-neutral-800 dark:text-neutral-100 font-heading uppercase">Página ${pageNum}</span>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-[#eb0a1e] flex items-center gap-1">
                                     Ver <i class="fas fa-arrow-right text-[9px]"></i>
                                 </span>
@@ -470,7 +464,7 @@
                         width: pageWidth,
                         height: pageHeight,
                         size: 'fixed',
-                        maxShadowOpacity: 0.7,
+                        maxShadowOpacity: 0.38,
                         showCover: false,
                         mobileScrollSupport: false,
                         swipeDistance: 25,
@@ -491,9 +485,9 @@
                     loaderEl.innerHTML = `
                         <div class="max-w-md mx-auto space-y-4">
                             <i class="fas fa-file-pdf text-4xl text-[#eb0a1e]"></i>
-                            <h3 class="text-lg font-bold text-white">Visualizador Directo Disponible</h3>
-                            <p class="text-xs text-slate-400">Podés abrir o descargar el catálogo directamente desde el siguiente botón:</p>
-                            <a href="${pdfUrl}" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-wider">
+                            <h3 class="text-lg font-bold text-neutral-900 dark:text-white">Visualizador Directo Disponible</h3>
+                            <p class="text-xs text-neutral-500 dark:text-neutral-400">Podés abrir o descargar el catálogo directamente desde el siguiente botón:</p>
+                            <a href="${pdfUrl}" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-wider">
                                 <i class="fas fa-external-link-alt"></i> Abrir Catálogo PDF
                             </a>
                         </div>
@@ -573,11 +567,11 @@
                 document.querySelectorAll('.mag-thumb-item').forEach((btn) => {
                     const idx = parseInt(btn.dataset.pageIndex, 10);
                     if (idx === pageIndex || (!isMobile && idx === pageIndex + 1)) {
-                        btn.classList.add('border-[#eb0a1e]', 'ring-2', 'ring-[#eb0a1e]/50');
-                        btn.classList.remove('border-white/15');
+                        btn.classList.add('border-[#eb0a1e]', 'ring-2', 'ring-[#eb0a1e]/30');
+                        btn.classList.remove('border-neutral-200', 'dark:border-neutral-700');
                     } else {
-                        btn.classList.remove('border-[#eb0a1e]', 'ring-2', 'ring-[#eb0a1e]/50');
-                        btn.classList.add('border-white/15');
+                        btn.classList.remove('border-[#eb0a1e]', 'ring-2', 'ring-[#eb0a1e]/30');
+                        btn.classList.add('border-neutral-200', 'dark:border-neutral-700');
                     }
                 });
             }
@@ -585,21 +579,23 @@
             function switchMode(mode) {
                 const btnFlip = document.getElementById('btn-mode-flipbook');
                 const btnGrid = document.getElementById('btn-mode-grid');
+                const activeClass = 'px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 bg-[#eb0a1e] text-white cursor-pointer';
+                const inactiveClass = 'px-3 py-1.5 rounded-md text-xs font-semibold uppercase tracking-wider transition-colors flex items-center gap-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-neutral-300 cursor-pointer';
 
                 if (mode === 'grid') {
                     flipbookStage.classList.add('hidden');
                     flipbookStage.classList.remove('flex');
                     gridStage.classList.remove('hidden');
 
-                    btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 bg-[#eb0a1e] text-white shadow-sm';
-                    btnFlip.className = 'px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 bg-white/5 hover:bg-white/10 text-slate-300';
+                    btnGrid.className = activeClass;
+                    btnFlip.className = inactiveClass;
                 } else {
                     gridStage.classList.add('hidden');
                     flipbookStage.classList.remove('hidden');
                     flipbookStage.classList.add('flex');
 
-                    btnFlip.className = 'px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 bg-[#eb0a1e] text-white shadow-sm';
-                    btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition flex items-center gap-1.5 bg-white/5 hover:bg-white/10 text-slate-300';
+                    btnFlip.className = activeClass;
+                    btnGrid.className = inactiveClass;
                 }
             }
 

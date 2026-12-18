@@ -81,6 +81,10 @@ class LocalizedMediaAssetsTest extends TestCase
         $response = $this->get('/catalogo');
         $response->assertStatus(200);
         $response->assertSee('Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR</span>', false);
+        $response->assertSee('Contactános');
+        $response->assertSee('bg-[#f5f5f4]');
+        $response->assertSee('bg-[#eaeae8]');
+        $response->assertDontSee('Consultar Modelo');
         $response->assertDontSee('Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR S.A.</span>', false);
         $response->assertDontSee('Atención Personalizada CONSUR S.A.');
         $response->assertDontSee('¿Te interesó algún vehículo o promoción del catálogo?');
