@@ -32,7 +32,7 @@ class BranchesManager extends BaseCrudComponent
         $this->phone = '';
         $this->whatsapp = '+595 985 204 106';
         $this->email = '';
-        $this->schedule_weekdays = 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00';
+        $this->schedule_weekdays = 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:30';
         $this->schedule_saturday = 'Sábados: 7:30 a 12:00';
         $this->google_maps_url = '';
         $this->sort_order = Branch::max('sort_order') + 1;

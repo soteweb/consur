@@ -567,7 +567,7 @@
                                 <i class="far fa-clock text-slate-400 mt-1"></i>
                                 <div class="text-xs text-slate-500 dark:text-neutral-400">
                                     {{ implode(' | ', array_filter([
-                                        $branch->schedule_weekdays ?: 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:00',
+                                        $branch->schedule_weekdays ?: 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:30',
                                         $branch->schedule_saturday ?: 'Sábados: 7:30 a 12:00',
                                     ])) }}
                                 </div>
