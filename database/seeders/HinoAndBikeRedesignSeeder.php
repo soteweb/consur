@@ -423,7 +423,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                 ¿Necesitás asesoramiento para tu próximo camión?
             </h3>
             <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-                Contactate con nuestros asesores comerciales corporativos de CONSUR y recibí una cotización adaptada a las necesidades de carga y transporte de tu empresa.
+                Contactate con nuestros asesores comerciales y recibí una cotización adaptada a las necesidades de carga y transporte de tu empresa.
             </p>
             <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
                 <a href="https://wa.me/595985204106?text=Hola%20CONSUR%2C%20solicito%20presupuesto%20para%20camiones%20HINO."

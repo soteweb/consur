@@ -97,14 +97,19 @@ class LocalizedMediaAssetsTest extends TestCase
         $migration = require database_path('migrations/2026_12_18_155932_update_hino_page_sections_and_copy.php');
         $migration->up();
 
+        $migration2 = require database_path('migrations/2026_12_18_160537_update_hino_cta_paragraph_copy.php');
+        $migration2->up();
+
         $hino = \App\Models\Page::where('slug', 'hino')->firstOrFail();
         $this->assertStringNotContainsString('Consur S.A.', (string) $hino->content);
         $this->assertStringNotContainsString('CONSUR S.A.', (string) $hino->content);
+        $this->assertStringNotContainsString('corporativos de', (string) $hino->content);
         $this->assertStringNotContainsString('wa.me/595985804106', (string) $hino->content);
 
         $response = $this->get('/hino');
         $response->assertStatus(200);
         $response->assertSee('Mayor fabricante japonés de camiones para servicio comercial. Máxima durabilidad y Soporte Total.');
+        $response->assertSee('Contactate con nuestros asesores comerciales y recibí una cotización');
         $response->assertDontSee('los tres modelos oficiales disponibles en Paraguay');
         $response->assertDontSee('Posventa Oficial Especializada');
         $response->assertDontSee('Talleres Certificados & Repuestos Genuinos Hino');
