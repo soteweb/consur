@@ -98,7 +98,7 @@
                     <div class="text-xs uppercase tracking-widest text-neutral-400 font-medium">Suspensión de Competición Activa</div>
                 </div>
                 <div class="px-4 py-2">
-                    <div class="text-2xl sm:text-3xl font-black text-white font-heading mb-1">CONSUR S.A.</div>
+                    <div class="text-2xl sm:text-3xl font-black text-white font-heading mb-1">CONSUR</div>
                     <div class="text-xs uppercase tracking-widest text-neutral-400 font-medium">Garantía, Servicio & Repuestos Oficiales</div>
                 </div>
             </div>

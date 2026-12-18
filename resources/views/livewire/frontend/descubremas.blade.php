@@ -10,7 +10,7 @@
         <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/10 border border-red-500/30 text-red-400 text-xs font-semibold uppercase tracking-widest" data-aos="fade-down">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                <span>CONSUR S.A. • Concesionaria Oficial</span>
+                <span>CONSUR • Concesionaria Oficial</span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-light text-white font-heading tracking-tight uppercase" data-aos="fade-up">

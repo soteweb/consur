@@ -76,6 +76,16 @@ class LocalizedMediaAssetsTest extends TestCase
         $response->assertSee('/images/backgrounds/bg-1492144534655-ae79c964c9d7.webp');
     }
 
+    public function test_catalog_page_uses_consur_without_sa_and_removes_cta_section(): void
+    {
+        $response = $this->get('/catalogo');
+        $response->assertStatus(200);
+        $response->assertSee('Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR</span>', false);
+        $response->assertDontSee('Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR S.A.</span>', false);
+        $response->assertDontSee('Atención Personalizada CONSUR S.A.');
+        $response->assertDontSee('¿Te interesó algún vehículo o promoción del catálogo?');
+    }
+
     public function test_localization_migration_replaces_legacy_external_urls_in_database(): void
     {
         Setting::set('logo_image_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png', 'branding');

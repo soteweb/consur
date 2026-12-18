@@ -81,7 +81,7 @@
         <div>
             <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-red-600 mb-1.5">
                 <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-                ECOSISTEMA OFICIAL CONSUR S.A.
+                ECOSISTEMA OFICIAL CONSUR
             </div>
             <h2 class="text-2xl sm:text-3xl lg:text-4xl font-light text-white tracking-tight font-heading">
                 NUESTRAS <span class="font-bold text-white">MARCAS & DIVISIONES</span>

@@ -25,7 +25,7 @@
                 </nav>
 
                 <span class="text-xs uppercase font-medium tracking-widest text-red-500 mb-2 inline-block" data-aos="fade-down">
-                    CONSUR S.A. &bull; Concesionaria Oficial Toyota
+                    CONSUR &bull; Concesionaria Oficial Toyota
                 </span>
 
                 <h1 class="text-3xl sm:text-4xl md:text-5xl font-light text-white tracking-normal font-heading leading-tight" data-aos="fade-up" data-aos-delay="100">

@@ -11,7 +11,7 @@ class PageSeeder extends Seeder
     {
         $pages = [
             [
-                'title' => 'La Empresa – Consur S.A.',
+                'title' => 'La Empresa – CONSUR',
                 'slug' => 'la-empresa',
                 'subtitle' => 'Concesionaria Oficial de Toyota en Paraguay con más de 25 años de trayectoria y liderazgo en el sur del país.',
                 'banner_image' => '/images/backgrounds/bg-1563720223185-11003d516935.webp',

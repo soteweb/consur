@@ -23,7 +23,7 @@ class CatalogManager extends Component
 
     public function mount(): void
     {
-        $this->title = Setting::get('catalog_title', 'Catálogo Digital Consur S.A.');
+        $this->title = Setting::get('catalog_title', 'Catálogo Digital CONSUR');
         $this->edition = Setting::get('catalog_edition', 'Edición Oficial Vigente');
         $this->subtitle = Setting::get(
             'catalog_subtitle',

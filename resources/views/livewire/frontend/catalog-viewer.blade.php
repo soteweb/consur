@@ -15,7 +15,7 @@
                         </span>
                     </div>
                     <h1 class="text-2xl sm:text-3xl md:text-4xl font-light text-white tracking-normal font-heading leading-tight uppercase">
-                        Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR S.A.</span>
+                        Catálogo <span class="font-normal text-[#eb0a1e]">CONSUR</span>
                     </h1>
                 </div>
 
@@ -240,34 +240,6 @@
                     </div>
                 </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. FRANJA DE ASESORAMIENTO RÁPIDO -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
-        <div class="rounded-3xl bg-gradient-to-r from-neutral-900 via-neutral-900 to-red-950/40 border border-white/10 p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6" data-aos="fade-up">
-            <div class="space-y-1 text-center md:text-left">
-                <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#eb0a1e] block">Atención Personalizada CONSUR S.A.</span>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-white font-heading uppercase">
-                    ¿Te interesó algún vehículo o promoción del catálogo?
-                </h2>
-                <p class="text-sm text-slate-400">
-                    Solicitá tu cotización o agendá un Test Drive directamente con nuestro equipo de asesores comerciales.
-                </p>
-            </div>
-            <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                <a href="https://wa.me/{{ \App\Models\Setting::get('contact_whatsapp', '595985204106') }}?text=Hola%20Consur%20S.A.,%20vi%20el%20Cat%C3%A1logo%20del%20mes%20y%20quiero%20recibir%20m%C3%A1s%20informaci%C3%B3n."
-                   target="_blank"
-                   rel="noopener"
-                   class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition shadow-lg shadow-emerald-600/25 flex items-center gap-2">
-                    <i class="fab fa-whatsapp text-base"></i>
-                    <span>Hablar con un Asesor</span>
-                </a>
-                <a href="{{ route('home') }}#contacto"
-                   class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 text-xs font-bold uppercase tracking-wider transition">
-                    Solicitar Cotización
-                </a>
             </div>
         </div>
     </section>

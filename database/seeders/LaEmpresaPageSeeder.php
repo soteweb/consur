@@ -492,7 +492,7 @@ HTML;
         Page::updateOrCreate(
             ['slug' => 'la-empresa'],
             [
-                'title' => 'La Empresa – Consur S.A.',
+                'title' => 'La Empresa – CONSUR',
                 'subtitle' => 'Desde 1977, en el corazón de Encarnación, Consur ha sido sinónimo de confianza, calidad y liderazgo en la industria automotriz del sur de Paraguay, consolidando 50 años de trayectoria.',
                 'banner_image' => '/images/pages/la-empresa/consurcentral.jpg',
                 'content' => $html,

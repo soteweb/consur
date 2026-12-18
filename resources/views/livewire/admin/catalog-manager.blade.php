@@ -80,7 +80,7 @@
                         </label>
                         <input type="text" wire:model="title"
                                class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#eb0a1e] focus:outline-hidden"
-                               placeholder="Catálogo Digital CONSUR S.A.">
+                               placeholder="Catálogo Digital CONSUR">
                         @error('title') <span class="text-xs text-rose-600">{{ $message }}</span> @enderror
                     </div>
 

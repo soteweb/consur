@@ -26,7 +26,7 @@
                 <div class="space-y-4 max-w-3xl" data-aos="fade-right">
                     <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
                         <span class="w-2 h-2 rounded-full bg-[#eb0a1e] animate-pulse"></span>
-                        <span class="text-[11px] uppercase tracking-widest text-neutral-200 font-medium">Línea Oficial CONSUR S.A.</span>
+                        <span class="text-[11px] uppercase tracking-widest text-neutral-200 font-medium">Línea Oficial CONSUR</span>
                     </div>
 
                     <div class="flex items-center gap-5 pt-1">
@@ -254,7 +254,7 @@
             <div class="text-center mb-12" data-aos="fade-up">
                 <span class="text-xs font-semibold uppercase tracking-widest text-[#eb0a1e] block mb-2">Respaldo Integral</span>
                 <h3 class="text-2xl sm:text-3xl font-light text-neutral-900 dark:text-white tracking-normal font-heading">
-                    Por qué elegir {{ $brand->name }} en CONSUR S.A.
+                    Por qué elegir {{ $brand->name }} en CONSUR
                 </h3>
             </div>
 

@@ -86,7 +86,7 @@
                         <div class="lg:col-span-5 space-y-5">
                             <div>
                                 <span class="text-xs font-medium uppercase tracking-widest text-red-500 block mb-1">
-                                    {{ $vehicle->brand ? $vehicle->brand->name : 'Toyota' }} &bull; Gama Oficial CONSUR S.A.
+                                    {{ $vehicle->brand ? $vehicle->brand->name : 'Toyota' }} &bull; Gama Oficial CONSUR
                                 </span>
                                 <h1 class="text-3xl sm:text-4xl lg:text-5xl font-light uppercase tracking-tight font-heading text-white leading-tight">
                                     {{ $vehicle->model }}
@@ -687,7 +687,7 @@
                                     ],
                                     [
                                         'label' => 'Sede / Ubicación',
-                                        'value' => $specsArr['Sede'] ?? 'CONSUR S.A. Casa Central',
+                                        'value' => $specsArr['Sede'] ?? 'CONSUR Casa Central',
                                         'icon'  => 'fas fa-map-marker-alt'
                                     ],
                                 ];
@@ -737,7 +737,7 @@
                                 </div>
                                 <div>
                                     <h3 class="text-base font-extrabold uppercase font-heading">Vehículo Inspeccionado y Garantizado</h3>
-                                    <p class="text-xs text-slate-300">Respaldo técnico oficial de CONSUR S.A. – Concesionaria Oficial</p>
+                                    <p class="text-xs text-slate-300">Respaldo técnico oficial de CONSUR – Concesionaria Oficial</p>
                                 </div>
                             </div>
                             <p class="text-xs text-slate-300 leading-relaxed">
@@ -988,7 +988,7 @@
                 <div class="flex items-center justify-between">
                     <div>
                         <span class="text-xs font-extrabold uppercase tracking-widest text-[#eb0a1e] block mb-1">
-                            Sugerencias de CONSUR S.A.
+                            Sugerencias de CONSUR
                         </span>
                         <h3 class="text-2xl font-black text-slate-900 dark:text-white uppercase font-heading">
                             Modelos Similares

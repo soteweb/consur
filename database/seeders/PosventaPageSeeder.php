@@ -28,7 +28,7 @@ class PosventaPageSeeder extends Seeder
                 <div class="inline-flex items-center gap-3 mb-6 bg-white/10 backdrop-blur-md px-4 py-2 border-l-2 border-[#eb0a1e]">
                     <span class="w-2 h-2 bg-[#eb0a1e] animate-pulse"></span>
                     <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-white">
-                        Servicio Técnico Oficial &bull; CONSUR S.A.
+                        Servicio Técnico Oficial &bull; CONSUR
                     </span>
                 </div>
 
@@ -465,7 +465,7 @@ class PosventaPageSeeder extends Seeder
             <!-- Encabezado de la Franja Parallax -->
             <div class="text-center max-w-3xl mx-auto mb-16 space-y-3" data-aos="fade-up">
                 <span class="text-xs font-bold uppercase tracking-[0.25em] text-[#eb0a1e] block">
-                    Red Oficial CONSUR S.A.
+                    Red Oficial CONSUR
                 </span>
                 <h2 class="text-3xl sm:text-4xl md:text-5xl font-light text-white font-heading uppercase tracking-normal">
                     4 Talleres Autorizados en el <span class="font-normal text-[#eb0a1e]">Sur del País</span>
@@ -753,7 +753,7 @@ HTML;
         Page::updateOrCreate(
             ['slug' => 'posventa'],
             [
-                'title' => 'Posventa Toyota – Consur S.A.',
+                'title' => 'Posventa Toyota – CONSUR',
                 'subtitle' => 'Mantené tu Toyota como nuevo con técnicos certificados, repuestos 100% legítimos y talleres oficiales en Itapúa y Misiones.',
                 'banner_image' => '/images/pages/posventa-hero.jpg',
                 'content' => $html,

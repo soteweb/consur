@@ -19,7 +19,7 @@ class CatalogViewer extends Component
     {
         $rawUrl = Setting::get('catalog_pdf_url', '/catalogos/CATALOGO_CONSUR_TOYOTA_WEB_02.pdf');
         $this->pdfUrl = str_starts_with($rawUrl, 'http') ? $rawUrl : asset(ltrim($rawUrl, '/'));
-        $this->title = Setting::get('catalog_title', 'Catálogo Digital Consur S.A.');
+        $this->title = Setting::get('catalog_title', 'Catálogo Digital CONSUR');
         $this->edition = Setting::get('catalog_edition', 'Edición Oficial Vigente');
         $this->subtitle = Setting::get(
             'catalog_subtitle',
@@ -32,7 +32,7 @@ class CatalogViewer extends Component
     {
         return view('livewire.frontend.catalog-viewer')
             ->layoutData([
-                'title' => $this->title . ' | Consur S.A.',
+                'title' => $this->title . ' | CONSUR',
                 'description' => $this->subtitle,
             ]);
     }

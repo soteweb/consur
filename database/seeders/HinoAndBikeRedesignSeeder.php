@@ -521,7 +521,7 @@ HTML;
             <div class="max-w-3xl" data-aos="fade-right">
                 <div class="inline-flex items-center gap-3 mb-5 bg-white/10 backdrop-blur-md px-4 py-1.5 border-l-2 border-[#eb0a1e]">
                     <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-white">
-                        División Oficial Ciclismo &bull; Consur S.A.
+                        División Oficial Ciclismo &bull; CONSUR
                     </span>
                 </div>
 

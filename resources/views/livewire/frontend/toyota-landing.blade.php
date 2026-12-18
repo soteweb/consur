@@ -31,7 +31,7 @@
                 <img src="/images/marcas/toyota.svg" alt="Toyota Logo" class="h-5 w-auto object-contain filter brightness-0 invert">
                 <span class="h-3.5 w-px bg-neutral-700"></span>
                 <span class="text-xs uppercase font-medium tracking-widest text-red-500">
-                    CONSUR S.A. &bull; Concesionaria Oficial en Paraguay
+                    CONSUR &bull; Concesionaria Oficial en Paraguay
                 </span>
             </div>
 
@@ -373,7 +373,7 @@
                 </div>
                 <div class="space-y-1 text-center sm:text-left">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white font-heading">
-                        La Filosofía Kaizen en CONSUR S.A.
+                        La Filosofía Kaizen en CONSUR
                     </h4>
                     <p class="text-xs sm:text-sm text-slate-600 dark:text-neutral-300 leading-relaxed font-light">
                         Nos inspira transitar como empresa incorporando la filosofía <strong>“Kaizen”</strong>; concepto basado en la mejora continua con el aporte fundamental de cada uno de los miembros del equipo, brindando siempre la máxima satisfacción al cliente.
@@ -472,7 +472,7 @@
                         <!-- Información Inferior & Enlace a /posventa -->
                         <div class="absolute bottom-0 inset-x-0 p-6 sm:p-8 text-white">
                             <span class="text-xs uppercase font-extrabold tracking-widest text-red-400 block">
-                                Excelencia Operativa &bull; CONSUR S.A.
+                                Excelencia Operativa &bull; CONSUR
                             </span>
                             <h3 class="text-base sm:text-lg md:text-xl font-bold mt-1 text-white leading-snug">
                                 Talleres Oficiales, Diagnóstico Computarizado & Repuestos Legítimos
@@ -518,7 +518,7 @@
                         Desde 1977 en Encarnación
                     </span>
                     <h3 class="text-xl sm:text-3xl font-light font-heading mt-1">
-                        CONSUR S.A. &bull; <span class="font-normal text-red-500">Casa Central</span>
+                        CONSUR &bull; <span class="font-normal text-red-500">Casa Central</span>
                     </h3>
                     <p class="text-xs sm:text-sm text-slate-300 max-w-lg mt-1 font-light hidden sm:block">
                         Ruta 1 Km 2.5 y Avda. San Roque González &bull; Salón de ventas 0 Km, repuestos originales y taller integral.
