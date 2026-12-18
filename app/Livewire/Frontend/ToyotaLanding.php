@@ -77,8 +77,8 @@ class ToyotaLanding extends Component
             'hilux' => [
                 'lateral' => '/images/vehicles/perfil-90/hilux.webp',
                 'wheels' => [
-                    ['cx' => 0.188, 'cy' => 0.708, 'rH' => 0.125],
-                    ['cx' => 0.778, 'cy' => 0.708, 'rH' => 0.125],
+                    ['cx' => 0.1922, 'cy' => 0.7009, 'rH' => 0.111],
+                    ['cx' => 0.7626, 'cy' => 0.7018, 'rH' => 0.111],
                 ],
                 'headlights' => [
                     ['x' => 0.055, 'y' => 0.440, 's' => 0.85],
@@ -121,8 +121,8 @@ class ToyotaLanding extends Component
             'agya' => [
                 'lateral' => '/images/vehicles/perfil-90/agya.webp',
                 'wheels' => [
-                    ['cx' => 0.200, 'cy' => 0.768, 'rH' => 0.128],
-                    ['cx' => 0.824, 'cy' => 0.768, 'rH' => 0.128],
+                    ['cx' => 0.1935, 'cy' => 0.7682, 'rH' => 0.115],
+                    ['cx' => 0.8348, 'cy' => 0.7709, 'rH' => 0.115],
                 ],
                 'headlights' => [
                     ['x' => 0.165, 'y' => 0.490, 's' => 0.80],
@@ -143,8 +143,8 @@ class ToyotaLanding extends Component
             'hilux-cabina-simple' => [
                 'lateral' => '/images/vehicles/perfil-90/hilux-cabina-simple.webp',
                 'wheels' => [
-                    ['cx' => 0.192, 'cy' => 0.708, 'rH' => 0.112],
-                    ['cx' => 0.752, 'cy' => 0.708, 'rH' => 0.112],
+                    ['cx' => 0.1974, 'cy' => 0.7009, 'rH' => 0.096],
+                    ['cx' => 0.7626, 'cy' => 0.7036, 'rH' => 0.096],
                 ],
                 'headlights' => [
                     ['x' => 0.090, 'y' => 0.455, 's' => 0.80],
@@ -198,8 +198,8 @@ class ToyotaLanding extends Component
             'fortuner' => [
                 'lateral' => '/images/vehicles/perfil-90/fortuner.webp',
                 'wheels' => [
-                    ['cx' => 0.214, 'cy' => 0.744, 'rH' => 0.130],
-                    ['cx' => 0.792, 'cy' => 0.744, 'rH' => 0.130],
+                    ['cx' => 0.2117, 'cy' => 0.7291, 'rH' => 0.115],
+                    ['cx' => 0.7843, 'cy' => 0.7291, 'rH' => 0.115],
                 ],
                 'headlights' => [
                     ['x' => 0.155, 'y' => 0.425, 's' => 0.85],
