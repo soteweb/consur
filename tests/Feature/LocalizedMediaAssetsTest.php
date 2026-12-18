@@ -90,6 +90,30 @@ class LocalizedMediaAssetsTest extends TestCase
         $response->assertDontSee('¿Te interesó algún vehículo o promoción del catálogo?');
     }
 
+    public function test_hino_page_updates_hero_copy_removes_posventa_section_and_unifies_cta(): void
+    {
+        $this->seed(\Database\Seeders\HinoAndBikeRedesignSeeder::class);
+
+        $migration = require database_path('migrations/2026_12_18_155932_update_hino_page_sections_and_copy.php');
+        $migration->up();
+
+        $hino = \App\Models\Page::where('slug', 'hino')->firstOrFail();
+        $this->assertStringNotContainsString('Consur S.A.', (string) $hino->content);
+        $this->assertStringNotContainsString('CONSUR S.A.', (string) $hino->content);
+        $this->assertStringNotContainsString('wa.me/595985804106', (string) $hino->content);
+
+        $response = $this->get('/hino');
+        $response->assertStatus(200);
+        $response->assertSee('Mayor fabricante japonés de camiones para servicio comercial. Máxima durabilidad y Soporte Total.');
+        $response->assertDontSee('los tres modelos oficiales disponibles en Paraguay');
+        $response->assertDontSee('Posventa Oficial Especializada');
+        $response->assertDontSee('Talleres Certificados & Repuestos Genuinos Hino');
+        $response->assertDontSee('Hablar con un Asesor Hino');
+        $response->assertDontSee('Llamar al +595 71 204 106');
+        $response->assertSee('https://wa.me/595985204106');
+        $response->assertSee('<span>Contactános</span>', false);
+    }
+
     public function test_localization_migration_replaces_legacy_external_urls_in_database(): void
     {
         Setting::set('logo_image_url', 'https://consur.com.py/wp-content/uploads/2019/07/logoconsurweb.png', 'branding');

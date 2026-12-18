@@ -48,7 +48,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                 </h1>
 
                 <p class="mt-4 text-base sm:text-lg text-slate-300 font-light max-w-2xl leading-relaxed">
-                    Mayor fabricante japonés de camiones para servicio comercial. Máxima durabilidad, Soporte Total y los tres modelos oficiales disponibles en Paraguay.
+                    Mayor fabricante japonés de camiones para servicio comercial. Máxima durabilidad y Soporte Total.
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center gap-4">
@@ -57,7 +57,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                         <span>Ver Modelos Disponibles</span>
                         <i class="fas fa-arrow-down text-[10px]"></i>
                     </a>
-                    <a href="https://wa.me/595985804106?text=Hola%20Consur%2C%20quisiera%20asesoramiento%20y%20cotizaci%C3%B3n%20sobre%20camiones%20HINO."
+                    <a href="https://wa.me/595985204106?text=Hola%20CONSUR%2C%20quisiera%20asesoramiento%20y%20cotizaci%C3%B3n%20sobre%20camiones%20HINO."
                        target="_blank"
                        class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold uppercase tracking-widest backdrop-blur-sm transition-all">
                         <i class="fab fa-whatsapp text-emerald-400 text-sm"></i>
@@ -92,7 +92,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                     </p>
 
                     <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        <strong class="text-slate-900">HINO</strong>, la prestigiosa división de camiones comerciales de <strong class="text-slate-900">Toyota Group</strong>, es sinónimo de eficiencia, resistencia y rentabilidad operativa a nivel global. A través de <strong class="text-slate-900">Consur S.A.</strong>, te acercamos a Paraguay la línea completa de camiones diseñados para cumplir con las más altas exigencias de transporte, distribución urbana y logística pesada.
+                        <strong class="text-slate-900">HINO</strong>, la prestigiosa división de camiones comerciales de <strong class="text-slate-900">Toyota Group</strong>, es sinónimo de eficiencia, resistencia y rentabilidad operativa a nivel global. A través de <strong class="text-slate-900">CONSUR</strong>, te acercamos a Paraguay la línea completa de camiones diseñados para cumplir con las más altas exigencias de transporte, distribución urbana y logística pesada.
                     </p>
                 </div>
 
@@ -288,7 +288,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                     </div>
 
                     <div class="p-7 sm:p-8 pt-0">
-                        <a href="https://wa.me/595985804106?text=Hola%20Consur%2C%20quisiera%20cotizar%20el%20cami%C3%B3n%20HINO%20Serie%20200%20(Modelo%20410)."
+                        <a href="https://wa.me/595985204106?text=Hola%20CONSUR%2C%20quisiera%20cotizar%20el%20cami%C3%B3n%20HINO%20Serie%20200%20(Modelo%20410)."
                            target="_blank"
                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-widest transition-colors">
                             <i class="fab fa-whatsapp text-sm"></i>
@@ -344,7 +344,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                     </div>
 
                     <div class="p-7 sm:p-8 pt-0">
-                        <a href="https://wa.me/595985804106?text=Hola%20Consur%2C%20quisiera%20cotizar%20el%20cami%C3%B3n%20HINO%20Serie%20300."
+                        <a href="https://wa.me/595985204106?text=Hola%20CONSUR%2C%20quisiera%20cotizar%20el%20cami%C3%B3n%20HINO%20Serie%20300."
                            target="_blank"
                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-widest transition-colors">
                             <i class="fab fa-whatsapp text-sm"></i>
@@ -400,7 +400,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
                     </div>
 
                     <div class="p-7 sm:p-8 pt-0">
-                        <a href="https://wa.me/595985804106?text=Hola%20Consur%2C%20quisiera%20cotizar%20el%20cami%C3%B3n%20HINO%20Serie%20500%20(Modelo%201018)."
+                        <a href="https://wa.me/595985204106?text=Hola%20CONSUR%2C%20quisiera%20cotizar%20el%20cami%C3%B3n%20HINO%20Serie%20500%20(Modelo%201018)."
                            target="_blank"
                            class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 hover:bg-[#eb0a1e] text-white text-xs font-bold uppercase tracking-widest transition-colors">
                             <i class="fab fa-whatsapp text-sm"></i>
@@ -413,54 +413,7 @@ class HinoAndBikeRedesignSeeder extends Seeder
         </div>
     </section>
 
-    <!-- 6. TALLERES CERTIFICADOS & REPUESTOS GENUINOS (SECCIÓN GRIS CLARO FULL-WIDTH) -->
-    <section class="w-full py-20 md:py-28 bg-slate-50 border-b border-slate-200/70">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-6 space-y-6" data-aos="fade-right">
-                    <div class="inline-flex items-center gap-2 text-[#eb0a1e] text-xs font-bold uppercase tracking-[0.2em]">
-                        <span class="w-8 h-[2px] bg-[#eb0a1e]"></span>
-                        <span>Posventa Oficial Especializada</span>
-                    </div>
-
-                    <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 font-heading uppercase tracking-tight leading-tight">
-                        Talleres Certificados & Repuestos Genuinos Hino
-                    </h3>
-
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Contamos con talleres exclusivos con certificación de calidad y un equipo de técnicos especializados y capacitados en Hino para brindarle un servicio de excelencia. Garantizamos la tranquilidad operativa de su flota con diagnósticos precisos, mantenimiento preventivo y repuestos 100% legítimos que protegen el valor y la vida útil de su inversión.
-                    </p>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-xs sm:text-sm font-semibold text-slate-800">
-                        <div class="flex items-center gap-3 p-3.5 bg-white border-l-2 border-[#eb0a1e] shadow-2xs">
-                            <i class="fas fa-check text-[#eb0a1e]"></i>
-                            <span>Técnicos certificados por fábrica</span>
-                        </div>
-                        <div class="flex items-center gap-3 p-3.5 bg-white border-l-2 border-[#eb0a1e] shadow-2xs">
-                            <i class="fas fa-check text-[#eb0a1e]"></i>
-                            <span>Stock permanente de repuestos</span>
-                        </div>
-                        <div class="flex items-center gap-3 p-3.5 bg-white border-l-2 border-[#eb0a1e] shadow-2xs">
-                            <i class="fas fa-check text-[#eb0a1e]"></i>
-                            <span>Mantenimiento express para flotas</span>
-                        </div>
-                        <div class="flex items-center gap-3 p-3.5 bg-white border-l-2 border-[#eb0a1e] shadow-2xs">
-                            <i class="fas fa-check text-[#eb0a1e]"></i>
-                            <span>Respaldo oficial de Consur S.A.</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-6" data-aos="fade-left">
-                    <div class="overflow-hidden shadow-xl border border-slate-200">
-                        <img src="/images/hino/talleres.jpg" alt="Taller Oficial Hino" class="w-full h-full object-cover">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 7. BANNER FINAL CALL TO ACTION FULL-WIDTH (SIN BORDES REDONDEADOS) -->
+    <!-- 6. BANNER FINAL CALL TO ACTION FULL-WIDTH (SIN BORDES REDONDEADOS) -->
     <section class="w-full py-20 md:py-24 bg-neutral-950 text-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6" data-aos="fade-up">
             <span class="text-xs uppercase font-extrabold tracking-[0.25em] text-[#eb0a1e] block">
@@ -470,19 +423,14 @@ class HinoAndBikeRedesignSeeder extends Seeder
                 ¿Necesitás asesoramiento para tu próximo camión?
             </h3>
             <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-                Contactate con nuestros asesores comerciales corporativos de Consur S.A. y recibí una cotización adaptada a las necesidades de carga y transporte de tu empresa.
+                Contactate con nuestros asesores comerciales corporativos de CONSUR y recibí una cotización adaptada a las necesidades de carga y transporte de tu empresa.
             </p>
             <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
-                <a href="https://wa.me/595985804106?text=Hola%20Consur%2C%20solicito%20presupuesto%20para%20camiones%20HINO."
+                <a href="https://wa.me/595985204106?text=Hola%20CONSUR%2C%20solicito%20presupuesto%20para%20camiones%20HINO."
                    target="_blank"
                    class="inline-flex items-center gap-2.5 px-8 py-4 bg-[#eb0a1e] hover:bg-red-700 text-white text-xs font-bold uppercase tracking-widest shadow-lg shadow-red-600/25 transition-all">
                     <i class="fab fa-whatsapp text-base"></i>
-                    <span>Hablar con un Asesor Hino</span>
-                </a>
-                <a href="tel:+59571204106"
-                   class="inline-flex items-center gap-2.5 px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold uppercase tracking-widest transition-all">
-                    <i class="fas fa-phone-alt"></i>
-                    <span>Llamar al +595 71 204 106</span>
+                    <span>Contactános</span>
                 </a>
             </div>
         </div>
@@ -495,10 +443,10 @@ HTML;
             ['slug' => 'hino'],
             [
                 'title' => 'Camiones HINO – Grupo Toyota',
-                'subtitle' => 'Mayor fabricante japonés de camiones para servicio comercial. Máxima durabilidad, Soporte Total y los tres modelos oficiales disponibles en Paraguay.',
+                'subtitle' => 'Mayor fabricante japonés de camiones para servicio comercial. Máxima durabilidad y Soporte Total.',
                 'banner_image' => '/images/hino/banner-hero.jpg',
                 'content' => $hinoHtml,
-                'meta_title' => 'Camiones HINO en Paraguay – Serie 200, 300 y 500 | Consur S.A.',
+                'meta_title' => 'Camiones HINO en Paraguay – Serie 200, 300 y 500 | CONSUR',
                 'meta_description' => 'Concesionario Oficial de Camiones HINO (Grupo Toyota) en Paraguay. Descubrí los modelos Serie 200, Serie 300 y Serie 500 con Garantía de 3 años o 100.000 Km y Soporte Total.',
                 'is_published' => true,
                 'sort_order' => 4,
