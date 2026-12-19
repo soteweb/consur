@@ -40,4 +40,10 @@ return [
         'secret' => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    'instagram' => [
+        'access_token' => env('INSTAGRAM_ACCESS_TOKEN'),
+        'feed_url' => env('INSTAGRAM_FEED_URL'),
+        'username' => env('INSTAGRAM_USERNAME', 'consur_toyota'),
+    ],
+
 ];

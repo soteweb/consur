@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\ActivityLog;
 use App\Models\Setting;
+use App\Services\InstagramFeedService;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -33,6 +34,14 @@ class SettingsManager extends Component
     public string $youtube_url = '';
     public string $linkedin_url = '';
 
+    // Integración Feed de Instagram (Home)
+    public string $instagram_username = 'consur_toyota';
+    public string $instagram_access_token = '';
+    public string $instagram_feed_url = '';
+    public array $instagramStatus = [];
+    public ?string $instagramFeedback = null;
+    public bool $instagramFeedbackOk = true;
+
     public function mount()
     {
         $this->site_logo_type = Setting::get('site_logo_type', 'text');
@@ -55,6 +64,11 @@ class SettingsManager extends Component
         $this->spotify_url = Setting::get('spotify_url', 'https://open.spotify.com/show/2c7HzcDvLF5XXMPbOckJn2');
         $this->youtube_url = Setting::get('youtube_url', 'https://www.youtube.com/@Consurtoyota');
         $this->linkedin_url = Setting::get('linkedin_url', '');
+
+        $this->instagram_username = Setting::get('instagram_username', (string) config('services.instagram.username', 'consur_toyota'));
+        $this->instagram_access_token = Setting::get('instagram_access_token', '');
+        $this->instagram_feed_url = Setting::get('instagram_feed_url', '');
+        $this->instagramStatus = InstagramFeedService::getStatusSummary();
     }
 
     public function save()
@@ -80,12 +94,62 @@ class SettingsManager extends Component
         Setting::set('youtube_url', $this->youtube_url, 'social');
         Setting::set('linkedin_url', $this->linkedin_url, 'social');
 
+        $this->saveInstagramSettings();
+        $this->instagramStatus = InstagramFeedService::getStatusSummary();
+
         ActivityLog::log('update_settings', 'Actualizó las configuraciones e identidad de marca.');
 
         $this->dispatch('notify', [
             'type' => 'success',
             'message' => '¡Configuraciones e identidad actualizadas con éxito!',
         ]);
+    }
+
+    public function syncInstagramNow(): void
+    {
+        $this->saveInstagramSettings();
+
+        $result = InstagramFeedService::forceSync();
+        $this->instagramStatus = InstagramFeedService::getStatusSummary();
+        $this->instagramFeedbackOk = $result['ok'];
+        $this->instagramFeedback = $result['message'];
+
+        ActivityLog::log('sync_instagram', 'Ejecutó sincronización manual del feed de Instagram (' . $result['source'] . ', ' . $result['count'] . ' publicaciones).');
+
+        $this->dispatch('notify', [
+            'type' => $result['ok'] ? 'success' : 'warning',
+            'message' => $result['message'],
+        ]);
+    }
+
+    public function refreshInstagramToken(): void
+    {
+        $this->saveInstagramSettings();
+
+        $result = InstagramFeedService::refreshLongLivedToken();
+        $this->instagram_access_token = InstagramFeedService::configuredAccessToken();
+        $this->instagramStatus = InstagramFeedService::getStatusSummary();
+        $this->instagramFeedbackOk = $result['ok'];
+        $this->instagramFeedback = $result['message'];
+
+        ActivityLog::log('refresh_instagram_token', $result['message']);
+
+        $this->dispatch('notify', [
+            'type' => $result['ok'] ? 'success' : 'error',
+            'message' => $result['message'],
+        ]);
+    }
+
+    protected function saveInstagramSettings(): void
+    {
+        $cleanUsername = ltrim(trim($this->instagram_username), '@') ?: 'consur_toyota';
+        $this->instagram_username = $cleanUsername;
+        $this->instagram_access_token = trim($this->instagram_access_token);
+        $this->instagram_feed_url = trim($this->instagram_feed_url);
+
+        Setting::set('instagram_username', $this->instagram_username, 'instagram', 'Usuario de Instagram');
+        Setting::set('instagram_access_token', $this->instagram_access_token, 'instagram', 'Token Oficial Instagram (Meta)');
+        Setting::set('instagram_feed_url', $this->instagram_feed_url, 'instagram', 'URL Feed JSON Instagram (Behold.so)');
     }
 
     public function render()

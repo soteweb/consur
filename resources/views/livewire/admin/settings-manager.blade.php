@@ -187,6 +187,107 @@
             </div>
         </div>
 
+        <!-- 4. Integración Feed de Instagram (Home) -->
+        @php
+            $igMode = $instagramStatus['mode'] ?? 'unconfigured';
+            $igBadgeClass = match ($igMode) {
+                'graph_api' => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                'json_feed' => 'bg-sky-50 text-sky-700 border-sky-200',
+                default => 'bg-amber-50 text-amber-700 border-amber-200',
+            };
+        @endphp
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-3">
+                <h2 class="text-base font-bold text-slate-900 font-heading flex items-center gap-2">
+                    <i class="fab fa-instagram text-red-600"></i> Integración Feed de Instagram (Home)
+                </h2>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border {{ $igBadgeClass }}">
+                    {{ $instagramStatus['mode_label'] ?? 'Sin fuente oficial configurada' }}
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-slate-50 border border-slate-100 rounded-2xl p-4">
+                <div>
+                    <span class="block text-slate-400 font-semibold">Publicaciones en caché</span>
+                    <span class="font-bold text-slate-900">{{ $instagramStatus['last_count'] ?? 0 }}</span>
+                </div>
+                <div>
+                    <span class="block text-slate-400 font-semibold">Última sincronización</span>
+                    <span class="font-bold text-slate-900">
+                        @if(!empty($instagramStatus['last_sync_at']))
+                            {{ \Illuminate\Support\Carbon::parse($instagramStatus['last_sync_at'])->format('d/m/Y H:i') }}
+                        @else
+                            Pendiente
+                        @endif
+                    </span>
+                </div>
+                <div>
+                    <span class="block text-slate-400 font-semibold">Vencimiento Token Meta</span>
+                    <span class="font-bold text-slate-900">
+                        @if(!empty($instagramStatus['token_expires_at']))
+                            {{ \Illuminate\Support\Carbon::parse($instagramStatus['token_expires_at'])->format('d/m/Y') }}
+                        @else
+                            No aplica
+                        @endif
+                    </span>
+                </div>
+            </div>
+
+            @if(!empty($instagramStatus['last_error']))
+                <div class="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-700">
+                    <strong>Último aviso:</strong> {{ $instagramStatus['last_error'] }}
+                </div>
+            @endif
+
+            @if($instagramFeedback)
+                <div class="rounded-xl border px-4 py-3 text-xs {{ $instagramFeedbackOk ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-amber-50 border-amber-200 text-amber-700' }}">
+                    {{ $instagramFeedback }}
+                </div>
+            @endif
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Usuario de Instagram</label>
+                    <input type="text" wire:model="instagram_username" placeholder="consur_toyota"
+                           class="w-full max-w-xs text-xs rounded-xl border border-slate-200 py-2 px-3 focus:ring-2 focus:ring-[#416A8D]">
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Opción 1 (Recomendada): Token de Acceso Oficial — Meta Graph API</label>
+                    <input type="password" wire:model="instagram_access_token" placeholder="IGAA..." autocomplete="new-password"
+                           class="w-full text-xs rounded-xl border border-slate-200 py-2 px-3 focus:ring-2 focus:ring-[#416A8D]">
+                    <p class="text-[11px] text-slate-500 mt-1">
+                        Conexión oficial directa con Meta (sin terceros). El sistema renueva este token automáticamente cada 15 días mediante el scheduler de Laravel.
+                    </p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Opción 2 (Alternativa rápida): URL Feed JSON — Behold.so</label>
+                    <input type="url" wire:model="instagram_feed_url" placeholder="https://feeds.behold.so/..."
+                           class="w-full text-xs rounded-xl border border-slate-200 py-2 px-3 focus:ring-2 focus:ring-[#416A8D]">
+                    <p class="text-[11px] text-slate-500 mt-1">
+                        Se utiliza automáticamente si el Token de Meta está vacío. Debe comenzar con <code>https://</code>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button type="button" wire:click="syncInstagramNow" wire:loading.attr="disabled" wire:target="syncInstagramNow"
+                        class="inline-flex items-center gap-2 px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer disabled:opacity-60">
+                    <i class="fas fa-rotate" wire:loading.class="fa-spin" wire:target="syncInstagramNow"></i>
+                    <span>Sincronizar Instagram ahora</span>
+                </button>
+
+                @if(!empty($instagram_access_token))
+                    <button type="button" wire:click="refreshInstagramToken" wire:loading.attr="disabled" wire:target="refreshInstagramToken"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer disabled:opacity-60">
+                        <i class="fas fa-key" wire:loading.class="fa-spin" wire:target="refreshInstagramToken"></i>
+                        <span>Renovar Token Meta</span>
+                    </button>
+                @endif
+            </div>
+        </div>
+
         <div class="flex justify-end">
             <button type="submit" class="px-8 py-3 bg-[#416A8D] hover:bg-[#2c5373] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md">
                 Guardar Todas las Configuraciones

@@ -671,7 +671,7 @@
                                     <a href="{{ $ig['url'] }}" target="_blank" rel="noopener"
                                        class="px-4 py-3 flex items-center justify-between border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950">
                                         <div class="flex items-center gap-2.5 min-w-0">
-                                            <img src="{{ asset(ltrim($ig['avatar'] ?? '/images/instagram/avatar.jpg', '/')) }}"
+                                            <img src="{{ asset(ltrim($ig['avatar'] ?? '/images/instagram-avatar.jpg', '/')) }}"
                                                  alt="{{ $ig['username'] }}"
                                                  class="w-8 h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0">
                                             <div class="min-w-0">
