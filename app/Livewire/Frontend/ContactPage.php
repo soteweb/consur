@@ -11,7 +11,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.app')]
-#[Title('Contacto & Sucursales – CONSUR S.A.')]
+#[Title('Contacto y Sucursales | CONSUR')]
 class ContactPage extends Component
 {
     public string $name = '';
@@ -92,6 +92,9 @@ class ContactPage extends Component
             'companyWhatsapp' => Setting::get('contact_whatsapp', '595985804106'),
             'companyEmail' => Setting::get('contact_email', 'contacto@consur.com.py'),
             'scheduleInfo' => Setting::get('schedule_info', 'Lunes a Viernes: 7:00 a 12:00 • 14:00 a 17:30 | Sábados: 7:30 a 12:00'),
+        ])->layoutData([
+            'title' => 'Contacto y Sucursales | CONSUR',
+            'description' => 'Comunicate con CONSUR. Casa Central Encarnación y sucursales en Obligado, María Auxiliadora y San Ignacio. Teléfonos, WhatsApp y mapas.',
         ]);
     }
 }

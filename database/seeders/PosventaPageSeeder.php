@@ -757,7 +757,7 @@ HTML;
                 'subtitle' => 'Mantené tu Toyota como nuevo con técnicos certificados, repuestos 100% legítimos y talleres oficiales en Itapúa y Misiones.',
                 'banner_image' => '/images/pages/posventa-hero.jpg',
                 'content' => $html,
-                'meta_title' => 'Posventa Toyota | Consur S.A. – Servicio Técnico Oficial y Repuestos Legítimos',
+                'meta_title' => 'Posventa y Taller Oficial Toyota | CONSUR',
                 'meta_description' => 'Servicio Técnico Oficial Toyota en Paraguay: Mantenimiento preventivo, Box Exprés, Vehículo de Cortesía, Taller Móvil y Garantía Toyota 10 con Consur S.A.',
                 'is_published' => true,
                 'sort_order' => 2,

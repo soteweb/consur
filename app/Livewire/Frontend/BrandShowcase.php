@@ -123,8 +123,8 @@ class BrandShowcase extends Component
             'categories' => $categories,
             'fallbackShowcase' => $fallbackShowcase,
         ])->layoutData([
-            'title' => "{$this->brand->name} | Concesionaria Oficial Consur S.A.",
-            'description' => $this->brand->tagline ?: "Descubrí la línea completa de {$this->brand->name} en Consur S.A. Modelos 0 Km, cotizaciones online y garantía oficial.",
+            'title' => "{$this->brand->name} en Paraguay | CONSUR",
+            'description' => $this->brand->tagline ?: "Descubrí la línea completa de {$this->brand->name} en CONSUR con garantía oficial en Paraguay.",
         ]);
     }
 

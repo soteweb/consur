@@ -316,8 +316,8 @@ class CanamShowcase extends Component
             'models' => $filteredModels,
             'whatsappNumber' => Setting::get('contact_whatsapp', '595985204106'),
         ])->layoutData([
-            'title' => 'Can-Am Paraguay | Modelos Oficiales SSV y ATV en Consur S.A.',
-            'description' => 'Descubrí la gama completa de Side-by-Side (Maverick X3, Defender) y Cuadriciclos ATV (Outlander) en Consur S.A. Concesionario oficial Can-Am en Encarnación e Itapúa.',
+            'title' => 'Can-Am Paraguay – SSV y ATV | CONSUR',
+            'description' => 'Descubrí la gama oficial Can-Am Side-by-Side (Maverick, Defender) y ATV (Outlander) en CONSUR, concesionario oficial en Encarnación e Itapúa.',
         ]);
     }
 }

@@ -32,7 +32,7 @@ class CatalogViewer extends Component
     {
         return view('livewire.frontend.catalog-viewer')
             ->layoutData([
-                'title' => $this->title . ' | CONSUR',
+                'title' => 'Catálogo Digital de Vehículos | CONSUR',
                 'description' => $this->subtitle,
             ]);
     }

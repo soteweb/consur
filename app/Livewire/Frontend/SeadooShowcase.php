@@ -304,8 +304,8 @@ class SeadooShowcase extends Component
             'models' => $filteredModels,
             'whatsappNumber' => Setting::get('contact_whatsapp', '595985204106'),
         ])->layoutData([
-            'title' => 'Sea-Doo Paraguay | Motos Acuáticas y Pontones Switch en Consur S.A.',
-            'description' => 'Descubrí la gama completa de Motos Acuáticas Sea-Doo (Spark, GTI, Wake, GTX, RXP-X) y Pontones Switch en Consur S.A. Concesionario oficial en Encarnación e Itapúa.',
+            'title' => 'Sea-Doo Paraguay – Motos de Agua | CONSUR',
+            'description' => 'Descubrí la gama oficial de motos de agua Sea-Doo y pontones Switch en CONSUR, concesionario oficial en Paraguay.',
         ]);
     }
 }

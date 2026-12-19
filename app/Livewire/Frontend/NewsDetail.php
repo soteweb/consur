@@ -27,11 +27,21 @@ class NewsDetail extends Component
             ->take(3)
             ->get();
 
+        $layoutData = [
+            'title' => $this->post->meta_title ?: $this->post->title,
+            'description' => $this->post->meta_description ?: $this->post->excerpt,
+            'ogType' => 'article',
+        ];
+
+        if (! empty($this->post->featured_image)) {
+            $img = (string) $this->post->featured_image;
+            $layoutData['ogImage'] = str_starts_with($img, 'http')
+                ? $img
+                : asset(ltrim($img, '/'));
+        }
+
         return view('livewire.frontend.news-detail', compact('recentPosts'))
-            ->layoutData([
-                'title' => ($this->post->meta_title ?: $this->post->title) . ' | Novedades Consur S.A.',
-                'description' => $this->post->meta_description ?: $this->post->excerpt,
-            ]);
+            ->layoutData($layoutData);
     }
 }
 

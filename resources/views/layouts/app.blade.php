@@ -6,12 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     
     <!-- Título y Metadatos de Indexación para Google y Motores de Búsqueda -->
-    <title>{{ !empty($title) ? (str_contains($title, 'CONSUR') ? $title : $title . ' – CONSUR S.A.') : 'CONSUR S.A. – Concesionaria Oficial Toyota Paraguay' }}</title>
-    <meta name="description" content="{{ $description ?? 'CONSUR S.A. Concesionaria oficial de Toyota en Paraguay. Venta de vehículos 0 Km, camionetas Hilux, SUVs híbridas, catálogo de autos usados certificados, servicio técnico oficial de posventa, repuestos legítimos y taller móvil en Encarnación y todo el país.' }}">
-    <meta name="keywords" content="{{ $keywords ?? 'CONSUR S.A., CONSUR Toyota, Toyota Paraguay, Concesionaria Oficial Toyota, Toyota Hilux, Corolla Cross, RAV4 Hybrid, Land Cruiser, Omoda Jaecoo Paraguay, Can-Am Paraguay, Sea-Doo Paraguay, Camiones Hino, autos usados certificados Paraguay, taller oficial Toyota, repuestos legitimos, Encarnacion Itapua' }}">
-    <meta name="author" content="CONSUR S.A.">
-    <meta name="publisher" content="CONSUR S.A.">
-    <meta name="application-name" content="CONSUR S.A.">
+    @php
+        $defaultTitle = 'CONSUR – Concesionaria Oficial Toyota en Paraguay';
+        $rawTitle = trim((string) ($title ?? ''));
+        if ($rawTitle === '') {
+            $seoTitle = $defaultTitle;
+        } elseif (stripos($rawTitle, 'consur') !== false) {
+            $seoTitle = $rawTitle;
+        } else {
+            $seoTitle = $rawTitle . ' | CONSUR';
+        }
+        $seoDescription = trim((string) ($description ?? '')) ?: 'CONSUR, concesionaria oficial de Toyota en Paraguay. Venta de vehículos 0 Km, Hilux, SUVs híbridas, usados certificados, posventa oficial, repuestos legítimos y taller móvil en Encarnación y todo el país.';
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="{{ $keywords ?? 'CONSUR, CONSUR Toyota, Toyota Paraguay, Concesionaria Oficial Toyota, Toyota Hilux, Corolla Cross, RAV4 Hybrid, Land Cruiser, Omoda Jaecoo Paraguay, Can-Am Paraguay, Sea-Doo Paraguay, Camiones Hino, autos usados certificados Paraguay, taller oficial Toyota, repuestos legitimos, Encarnacion Itapua' }}">
+    <meta name="author" content="CONSUR">
+    <meta name="publisher" content="CONSUR">
+    <meta name="application-name" content="CONSUR">
     <meta name="theme-color" content="#eb0a1e">
 
     <!-- Directivas de Indexación SEO (Googlebot, Bingbot) -->
@@ -29,22 +41,22 @@
     <!-- Open Graph / Redes Sociales (Facebook, WhatsApp, LinkedIn) -->
     <meta property="og:locale" content="es_PY">
     <meta property="og:type" content="{{ $ogType ?? 'website' }}">
-    <meta property="og:site_name" content="CONSUR S.A.">
-    <meta property="og:title" content="{{ !empty($title) ? (str_contains($title, 'CONSUR') ? $title : $title . ' – CONSUR S.A.') : 'CONSUR S.A. – Concesionaria Oficial Toyota Paraguay' }}">
-    <meta property="og:description" content="{{ $description ?? 'CONSUR S.A. Concesionaria oficial de Toyota en Paraguay. Vehículos 0 Km, Usados Certificados, Servicio Técnico Oficial y Repuestos Genuinos.' }}">
+    <meta property="og:site_name" content="CONSUR">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
     <meta property="og:image" content="{{ $ogImage ?? asset('images/logoconsurweb.png') }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="CONSUR S.A. – Concesionaria Oficial Toyota Paraguay">
+    <meta property="og:image:alt" content="CONSUR – Concesionaria Oficial Toyota Paraguay">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ !empty($title) ? (str_contains($title, 'CONSUR') ? $title : $title . ' – CONSUR S.A.') : 'CONSUR S.A. – Concesionaria Oficial Toyota Paraguay' }}">
-    <meta name="twitter:description" content="{{ $description ?? 'CONSUR S.A. Concesionaria oficial de Toyota en Paraguay. Vehículos 0 Km, Usados Certificados, Servicio Técnico Oficial y Repuestos Genuinos.' }}">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
     <meta name="twitter:image" content="{{ $ogImage ?? asset('images/logoconsurweb.png') }}">
 
-    <!-- Favicon Oficial CONSUR S.A. -->
+    <!-- Favicon Oficial CONSUR -->
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/favicon/favicon-32x32.png') }}">
     <link rel="icon" type="image/png" sizes="192x192" href="{{ asset('images/favicon/favicon-192x192.png') }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('images/favicon/apple-touch-icon.png') }}">
@@ -58,7 +70,7 @@
                 [
                     '@type' => 'AutoDealer',
                     '@id' => url('/') . '#dealer',
-                    'name' => 'CONSUR S.A. – Concesionaria Oficial Toyota',
+                    'name' => 'CONSUR – Concesionaria Oficial Toyota',
                     'url' => url('/'),
                     'logo' => asset('images/logoconsurweb.png'),
                     'image' => asset('images/logoconsurweb.png'),
@@ -104,7 +116,7 @@
                     '@type' => 'WebSite',
                     '@id' => url('/') . '#website',
                     'url' => url('/'),
-                    'name' => 'CONSUR S.A.',
+                    'name' => 'CONSUR',
                     'description' => 'Concesionaria Oficial Toyota Paraguay',
                     'publisher' => [
                         '@id' => url('/') . '#dealer',

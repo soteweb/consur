@@ -11,7 +11,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.app')]
-#[Title('Centro de Información – CONSUR S.A.')]
+#[Title('Centro de Información y Turnos | CONSUR')]
 class DescubreMas extends Component
 {
     /** @var Collection<int, Branch> */
@@ -52,7 +52,7 @@ class DescubreMas extends Component
             'whatsappNumber' => $cleanWhatsapp,
             'displayWhatsapp' => '+595 985 204 106',
         ])->layoutData([
-            'title' => 'Centro de Información – CONSUR S.A.',
+            'title' => 'Centro de Información y Turnos | CONSUR',
             'description' => '¡Gracias por elegir CONSUR! Información sobre garantía Toyota de 3 años o 100.000 kms, mantenimientos programados, taller móvil y red de atención oficial.',
             'ogImage' => asset('images/descubremas/tallermovilmejorado.jpg'),
         ]);

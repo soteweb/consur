@@ -162,7 +162,10 @@ class TrabajaConNosotros extends Component
     public function render()
     {
         return view('livewire.frontend.trabaja-con-nosotros')
-            ->title('Trabaja con nosotros – Consur S.A.');
+            ->layoutData([
+                'title' => 'Trabajá con Nosotros | CONSUR',
+                'description' => 'Postulate y formá parte del equipo CONSUR. Envianos tu currículum para nuestras sucursales en Itapúa y Misiones.',
+            ]);
     }
 }
 

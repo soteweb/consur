@@ -70,7 +70,7 @@ class OmodaJaecoo extends Component
             'omoda-c5' => [
                 'slug' => 'omoda-c5',
                 'name' => 'OMODA C5',
-                'title' => 'OMODA C5 en Paraguay — CONSUR S.A. | Concesionario Oficial',
+                'title' => 'OMODA C5 en Paraguay | CONSUR',
                 'catalog_pdf' => '/catalogos/omoda-jaecoo/omoda-c5.pdf',
                 'hero' => [
                     'image' => '/images/omoda-jaecoo/omoda-c5/hero-exterior.webp',
@@ -196,7 +196,7 @@ class OmodaJaecoo extends Component
             'omoda-e5' => [
                 'slug' => 'omoda-e5',
                 'name' => 'OMODA E5',
-                'title' => 'OMODA E5 100% Eléctrico en Paraguay — CONSUR S.A. | Concesionario Oficial',
+                'title' => 'OMODA E5 Eléctrico en Paraguay | CONSUR',
                 'catalog_pdf' => '/catalogos/omoda-jaecoo/omoda-e5.pdf',
                 'hero' => [
                     'image' => '/images/omoda-jaecoo/omoda-e5/hero-exterior.webp',
@@ -318,7 +318,7 @@ class OmodaJaecoo extends Component
             'jaecoo-j5' => [
                 'slug' => 'jaecoo-j5',
                 'name' => 'JAECOO J5',
-                'title' => 'JAECOO J5 SHEV Híbrido en Paraguay — CONSUR S.A. | Concesionario Oficial',
+                'title' => 'JAECOO J5 Híbrido en Paraguay | CONSUR',
                 'catalog_pdf' => '/catalogos/omoda-jaecoo/jaecoo-j5.pdf',
                 'hero' => [
                     'image' => '/images/omoda-jaecoo/jaecoo-j5/on-road-bosque.webp',
@@ -425,7 +425,7 @@ class OmodaJaecoo extends Component
             'jaecoo-j7' => [
                 'slug' => 'jaecoo-j7',
                 'name' => 'JAECOO J7',
-                'title' => 'JAECOO J7 PHEV Híbrido Enchufable en Paraguay — CONSUR S.A. | Concesionario Oficial',
+                'title' => 'JAECOO J7 PHEV en Paraguay | CONSUR',
                 'catalog_pdf' => '/catalogos/omoda-jaecoo/jaecoo-j7.pdf',
                 'hero' => [
                     'image' => '/images/omoda-jaecoo/jaecoo-j7-hero.jpg',
@@ -557,14 +557,15 @@ class OmodaJaecoo extends Component
             ])->layoutData([
                 'title' => $modelData['title'],
                 'description' => $modelData['hero']['description'],
+                'ogImage' => asset(ltrim((string) $modelData['hero']['image'], '/')),
             ]);
         }
 
         return view('livewire.frontend.omoda-jaecoo', [
             'brand' => $brand,
         ])->layoutData([
-            'title' => 'OMODA & JAECOO Paraguay — CONSUR S.A. | Concesionario Oficial',
-            'description' => 'Descubrí los SUV OMODA C5, OMODA E5, JAECOO J5 y JAECOO J7 en Paraguay. CONSUR S.A. es el concesionario oficial OMODA & JAECOO en Encarnación. SUV eléctrico, híbrido enchufable y más.',
+            'title' => 'OMODA & JAECOO Paraguay | CONSUR',
+            'description' => 'Descubrí los SUV OMODA C5, OMODA E5, JAECOO J5 y JAECOO J7 en Paraguay con el respaldo oficial de CONSUR.',
         ]);
     }
 }

@@ -126,6 +126,44 @@ class VehicleDetail extends Component
 
         $financing = $this->calculateFinancing();
 
-        return view('livewire.frontend.vehicle-detail', compact('similarVehicles', 'financing'));
+        $brandName = trim((string) ($this->vehicle->brand?->name ?? 'Toyota'));
+        $modelName = trim((string) $this->vehicle->model);
+        if ($this->vehicle->condition === '0km') {
+            $combined = ($brandName !== '' && stripos($modelName, $brandName) === 0)
+                ? $modelName
+                : trim($brandName . ' ' . $modelName);
+            $seoTitle = $combined . ' 0 Km | CONSUR';
+        } else {
+            $seoTitle = trim((string) $this->vehicle->full_name) . ' Usado | CONSUR';
+        }
+
+        $rawDesc = trim(strip_tags((string) ($this->vehicle->tagline ?: $this->vehicle->description)));
+        if ($rawDesc !== '') {
+            $seoDescription = \Illuminate\Support\Str::limit($rawDesc, 155, '...');
+        } else {
+            $parts = array_filter([
+                $this->vehicle->year ? 'Año ' . $this->vehicle->year : null,
+                $this->vehicle->fuel_type ?: null,
+                $this->vehicle->transmission ?: null,
+                $this->vehicle->formatted_price_usd ?: null,
+            ]);
+            $seoDescription = 'Conocé ' . trim((string) $this->vehicle->full_name)
+                . ($parts !== [] ? ' (' . implode(' • ', $parts) . ')' : '')
+                . ' disponible en CONSUR, concesionaria oficial en Paraguay.';
+        }
+
+        $primaryImg = (string) ($this->vehicle->primary_image_url ?? '');
+        $layoutData = [
+            'title' => $seoTitle,
+            'description' => $seoDescription,
+        ];
+        if ($primaryImg !== '') {
+            $layoutData['ogImage'] = str_starts_with($primaryImg, 'http')
+                ? $primaryImg
+                : asset(ltrim($primaryImg, '/'));
+        }
+
+        return view('livewire.frontend.vehicle-detail', compact('similarVehicles', 'financing'))
+            ->layoutData($layoutData);
     }
 }

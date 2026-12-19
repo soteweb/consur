@@ -693,7 +693,7 @@ HTML;
                 'subtitle' => 'Para proteger su esfuerzo y sus sueños. Servicio personalizado, profesional y confiable junto a las principales aseguradoras del país.',
                 'banner_image' => '/images/pages/seguros-slider.jpg',
                 'content' => $html,
-                'meta_title' => 'Consur Broker de Seguros | Pólizas Personales y Empresariales',
+                'meta_title' => 'CONSUR Broker de Seguros | Pólizas en Paraguay',
                 'meta_description' => 'Consur Broker de Seguros en Paraguay. Coberturas de Hogar, Automóviles, Comercio y Vida con las principales aseguradoras del país.',
                 'is_published' => true,
                 'sort_order' => 5,

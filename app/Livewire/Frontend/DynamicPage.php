@@ -59,10 +59,19 @@ class DynamicPage extends Component
 
     public function render()
     {
+        $layoutData = [
+            'title' => $this->page->meta_title ?: $this->page->title,
+            'description' => $this->page->meta_description ?: $this->page->subtitle,
+        ];
+
+        if (! empty($this->page->banner_image)) {
+            $banner = (string) $this->page->banner_image;
+            $layoutData['ogImage'] = str_starts_with($banner, 'http')
+                ? $banner
+                : asset(ltrim($banner, '/'));
+        }
+
         return view('livewire.frontend.dynamic-page')
-            ->layoutData([
-                'title' => ($this->page->meta_title ?: $this->page->title) . ' | CONSUR S.A.',
-                'description' => $this->page->meta_description ?: $this->page->subtitle,
-            ]);
+            ->layoutData($layoutData);
     }
 }

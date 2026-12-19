@@ -166,6 +166,10 @@ class UsadosCatalog extends Component
 
         $vehicles = $query->paginate(12);
 
-        return view('livewire.frontend.usados-catalog', compact('vehicles', 'brands', 'categories', 'branches', 'availableFuels'));
+        return view('livewire.frontend.usados-catalog', compact('vehicles', 'brands', 'categories', 'branches', 'availableFuels'))
+            ->layoutData([
+                'title' => 'Autos Usados Certificados en Paraguay | CONSUR',
+                'description' => 'Explorá nuestro catálogo de autos y camionetas usados certificados en Encarnación e Itapúa con inspección técnica de 150 puntos y respaldo CONSUR.',
+            ]);
     }
 }

@@ -37,8 +37,8 @@ class NewsIndex extends Component
 
         return view('livewire.frontend.news-index', compact('posts'))
             ->layoutData([
-                'title' => 'Novedades & Noticias | Consur S.A. Toyota',
-                'description' => 'Conocé todas las novedades, lanzamientos, eventos deportivos e inauguraciones de Consur S.A. en Paraguay.',
+                'title' => 'Novedades y Noticias | CONSUR',
+                'description' => 'Conocé las últimas novedades, lanzamientos, promociones y eventos de CONSUR en Paraguay.',
             ]);
     }
 }

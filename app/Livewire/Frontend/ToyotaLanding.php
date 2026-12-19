@@ -117,8 +117,8 @@ class ToyotaLanding extends Component
             'branches' => $branches,
             'motionMap' => $this->vehicleMotionMap(),
         ])->layoutData([
-            'title' => 'Toyota Paraguay • Modelos 0 Km | CONSUR S.A. Concesionario Oficial',
-            'description' => 'Descubrí todos los modelos 0 Km de Toyota en CONSUR S.A.: Hilux, Corolla Cross, RAV4, Fortuner, Land Cruiser Prado y más. Servicio técnico oficial y sucursales en Paraguay.',
+            'title' => 'Toyota 0 Km en Paraguay | CONSUR',
+            'description' => 'Descubrí toda la gama Toyota 0 Km en CONSUR: Hilux, Corolla Cross, RAV4, Yaris Cross, Fortuner, Land Cruiser Prado y más con respaldo oficial en Paraguay.',
         ]);
     }
 }

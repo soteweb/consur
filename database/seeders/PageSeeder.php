@@ -28,7 +28,7 @@ class PageSeeder extends Seeder
     <li><strong>Integridad:</strong> Transparencia total en cada tasación, venta y servicio.</li>
     <li><strong>Servicio Posventa Cercano:</strong> Acompañamos a nuestros clientes durante todo el ciclo de vida de su vehículo.</li>
 </ul>',
-                'meta_title' => 'La Empresa | Consur S.A. Toyota Paraguay',
+                'meta_title' => 'La Empresa – Trayectoria y Sucursales | CONSUR',
                 'meta_description' => 'Conozca la historia, misión y valores de Consur S.A., concesionaria oficial Toyota en Paraguay.',
                 'is_published' => true,
                 'sort_order' => 1,
@@ -44,7 +44,7 @@ class PageSeeder extends Seeder
 <p>Nuestros vehículos seminuevos y usados pasan por una rigurosa inspección técnica de más de 120 puntos críticos antes de salir al showroom, ofreciendo certificación documentada y garantía de tranquilidad.</p>
 <h2>Convenios y Asesoría en Seguros</h2>
 <p>Te facilitamos la contratación directa de pólizas contra todo riesgo con las aseguradoras líderes del mercado paraguayo, gestionando coberturas completas de forma inmediata al momento del retiro de tu unidad.</p>',
-                'meta_title' => 'Garantía Oficial y Seguros | Consur S.A.',
+                'meta_title' => 'Garantía Oficial Toyota y Seguros | CONSUR',
                 'meta_description' => 'Conocé las coberturas de garantía oficial Toyota y los beneficios en seguros que ofrece Consur S.A.',
                 'is_published' => true,
                 'sort_order' => 2,
@@ -58,7 +58,7 @@ class PageSeeder extends Seeder
 <p>El acceso y navegación en el portal web de Consur S.A. implica la aceptación plena de las presentes condiciones generales de uso. Toda información comercial sobre modelos, precios y planes de financiación es referencial y está sujeta a confirmación con un asesor.</p>
 <h2>Tratamiento de Datos Personales</h2>
 <p>Los datos consignados en los formularios de cotización, turnos y test drive son tratados con estricta confidencialidad por el equipo comercial de Consur S.A. y no son transferidos a terceros.</p>',
-                'meta_title' => 'Términos y Condiciones | Consur S.A.',
+                'meta_title' => 'Términos y Condiciones | CONSUR',
                 'meta_description' => 'Políticas de privacidad y términos de uso del sitio web oficial de Consur S.A.',
                 'is_published' => true,
                 'sort_order' => 3,

@@ -496,7 +496,7 @@ HTML;
                 'subtitle' => 'Desde 1977, en el corazón de Encarnación, Consur ha sido sinónimo de confianza, calidad y liderazgo en la industria automotriz del sur de Paraguay, consolidando 50 años de trayectoria.',
                 'banner_image' => '/images/pages/la-empresa/consurcentral.jpg',
                 'content' => $html,
-                'meta_title' => 'La Empresa | Consur S.A. – 50 Años de Trayectoria',
+                'meta_title' => 'La Empresa – Trayectoria y Sucursales | CONSUR',
                 'meta_description' => 'Desde 1977, en el corazón de Encarnación, Consur ha sido sinónimo de confianza, calidad y liderazgo en la industria automotriz del sur de Paraguay, consolidando 50 años de trayectoria.',
                 'is_published' => true,
                 'sort_order' => 1,

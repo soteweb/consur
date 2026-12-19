@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\SitemapController;
 use App\Livewire\Admin\AuditManager;
 use App\Livewire\Admin\BranchesManager;
 use App\Livewire\Admin\BrandsManager;
@@ -41,6 +42,7 @@ use Illuminate\Support\Facades\Route;
 | Rutas del Frontend Público (Consur S.A.)
 |--------------------------------------------------------------------------
 */
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/', Home::class)->name('home');
 Route::get('/toyota', ToyotaLanding::class)->name('toyota');
 Route::get('/marcas/toyota', fn () => redirect()->route('toyota'));

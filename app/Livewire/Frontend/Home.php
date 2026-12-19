@@ -124,6 +124,9 @@ class Home extends Component
             'podcasts',
             'branches',
             'motionMap'
-        ));
+        ))->layoutData([
+            'title' => 'CONSUR – Concesionaria Oficial Toyota en Paraguay',
+            'description' => 'CONSUR, concesionaria oficial Toyota en Paraguay. Vehículos 0 Km, Usados Certificados, Posventa oficial, OMODA & JAECOO, HINO, Can-Am, Sea-Doo y Seguros en Encarnación y el sur del país.',
+        ]);
     }
 }
