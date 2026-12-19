@@ -51,8 +51,7 @@ class MenuSeeder extends Seeder
                 'parent_id' => $vehiculos->id,
                 'location' => 'header',
                 'title' => 'Catálogo Digital',
-                'url' => 'https://consur.com.py/catalogo-consur-s-a/',
-                'target' => '_blank',
+                'url' => '/catalogo',
                 'sort_order' => 3,
             ]);
 
